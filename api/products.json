@@ -14089,6 +14089,24 @@
       "price_cents": 299,
       "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-va-sglv-8714-fill-out-checklist-sglv-8714-application-for-veterans-group-life-insurance-64721bdbb133bbcd3f6acce8d283c2fd1aa6c10d8f73a69c.zip",
       "zip": "form-va-sglv-8714-fill-out-checklist-sglv-8714-application-for-veterans-group-life-insurance.zip"
+    },
+    "g1722": {
+      "name": "Form SSA-44 Fill-Out Checklist (Medicare Income-Related Monthly Adjustment Amount - Life-Changing Event)",
+      "code": "SSA-44",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-ssa-44-fill-out-checklist-medicare-income-related-monthly-adjustment-amount-life-changing-event-f6e565450f2f3f803c7dcb770d93615fe67e60b630539f2f.zip",
+      "zip": "form-ssa-44-fill-out-checklist-medicare-income-related-monthly-adjustment-amount-life-changing-event.zip"
+    },
+    "g1723": {
+      "name": "Form SSA-766 Fill-Out Checklist (Statement of Self-Employment Income)",
+      "code": "SSA-766",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-ssa-766-fill-out-checklist-statement-of-self-employment-income-f55429ccfd40c3f46a55dddd86922b4baeb57496cc18c3c3.zip",
+      "zip": "form-ssa-766-fill-out-checklist-statement-of-self-employment-income.zip"
     }
   }
 }
