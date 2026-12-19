@@ -258,6 +258,12 @@ section:first-child { margin-top: 0; }
   letter-spacing: 0.02em;
 }
 .lib-count-line { color: var(--muted); font-size: 0.9rem; margin-top: 0.9rem; }
+.pager { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; margin: 26px 0 6px; }
+.pager-link, .pager-cur { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-weight: 600; font-size: 14px; color: var(--ink); }
+.pager-link:hover { border-color: var(--navy); text-decoration: none; }
+.pager-cur { background: var(--navy); color: #fff; border-color: var(--navy); }
+button.pager-link { cursor: pointer; font: inherit; }
+.hub-note { background: #fff7e6; border: 1px solid #e8d9a8; border-radius: 10px; padding: 12px 16px; margin: 18px 0 0; font-size: 15px; }
 
 /* page heads (non-home) */
 .page-head { text-align: center; padding: 2.8rem 0 0.4rem; max-width: 780px; margin: 0 auto; }

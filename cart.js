@@ -1,7 +1,14 @@
 (function () {
-  var catalogEl = document.getElementById('fk-cart-catalog');
+  /* Cart catalog (nav remake, 2026-12-19): the catalog JSON moved OUT
+     of every page's HTML into the cacheable static cart-catalog.json
+     (written by build_site.py next to cart.js). Same data, same shape —
+     cart.js fetches it once and re-renders when it lands. */
   var CATALOG = {};
-  try { CATALOG = JSON.parse(catalogEl.textContent || '{}'); } catch (e) {}
+  function catalogUrl() {
+    var s = document.querySelector('script[src$="cart.js"]');
+    if (s) return s.getAttribute('src').replace(/cart\.js(\?.*)?$/, 'cart-catalog.json');
+    return '/cart-catalog.json';
+  }
   var KEY = 'fk_cart_v1';
   var MAXQ = 10;
 
@@ -182,6 +189,17 @@
   });
 
   render();
+
+  if (window.fetch) {
+    fetch(catalogUrl()).then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data && typeof data === 'object') {
+          CATALOG = data;
+          cart = load();
+          render();
+        }
+      }).catch(function () {});
+  }
 
   /* Delivery pages (/thanks/ and /thanks/<slug>/): verify the paid session
      with /api/delivery and render the download buttons it releases. A slug
