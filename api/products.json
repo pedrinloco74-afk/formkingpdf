@@ -8671,6 +8671,15 @@
       "price_cents": 299,
       "download_url": "https://52ua8tksnrxkwsyz.public.blob.vercel-storage.com/downloads/form-osha-300-pkg-fill-out-checklist-osha-injury-and-illness-recordkeeping-forms-c7590a14780b8e2a3649f2574b8e04855c0305a271858ff3.zip",
       "zip": "form-osha-300-pkg-fill-out-checklist-osha-injury-and-illness-recordkeeping-forms.zip"
+    },
+    "g1120": {
+      "name": "Form CMS-CLM104C30 Fill-Out Checklist (Medicare Claims Processing Manual, 100-4, Chapter 30 (PDF))",
+      "code": "CMS-CLM104C30",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://52ua8tksnrxkwsyz.public.blob.vercel-storage.com/downloads/form-cms-clm104c30-fill-out-checklist-medicare-claims-processing-manual-100-4-chapter-30-pdf-f9a151821bca786fe1f18af714ce3e2eede435981d3d70f0.zip",
+      "zip": "form-cms-clm104c30-fill-out-checklist-medicare-claims-processing-manual-100-4-chapter-30-pdf.zip"
     }
   }
 }
