@@ -37,12 +37,13 @@ img { max-width: 100%; }
   padding: 0.5rem 1rem; font-size: 0.92rem;
   display: flex; justify-content: center; align-items: center; gap: 0.45rem; flex-wrap: wrap;
 }
+
 .announce-main { font-weight: 800; letter-spacing: 0.06em; color: #f2c93c; }
 .announce-sub { color: #dbe3ef; }
 .announce-link { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; margin-left: 0.4rem; }
 .announce-link:hover { color: #f2c93c; }
 
-/* header — white, slim, one CTA */
+/* header — white, slim: wordmark + search + Cart only (Cesar, 2026-12-18) */
 .site-header {
   position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.96);
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
@@ -53,22 +54,79 @@ img { max-width: 100%; }
   display: flex; align-items: center; gap: 1.5rem;
 }
 .brand {
-  display: flex; align-items: center; gap: 0.7rem;
-  color: var(--ink); font-weight: 800; font-size: 1.8rem; letter-spacing: 0.02em;
+  display: flex; align-items: center; gap: 0.7rem; flex: 0 0 auto;
+  color: var(--ink); font-weight: 800; font-size: 1.25rem; letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 .brand:hover { text-decoration: none; }
-.brand-icon { width: 64px; height: 64px; border-radius: 12px; display: block; }
-.foot-king { width: 52px; height: 52px; border-radius: 10px; display: block; }
-.main-nav { display: flex; gap: 1.4rem; margin-left: 0.5rem; }
-.main-nav a { color: var(--body); font-size: 0.95rem; font-weight: 500; }
-.main-nav a:hover { color: var(--ink); text-decoration: none; }
-.header-cta {
-  margin-left: auto; background: var(--navy); color: #fff; font-weight: 600;
-  font-size: 0.9rem; padding: 0.55rem 1.15rem; border-radius: 999px; white-space: nowrap;
+.brand-icon { width: 40px; height: 40px; border-radius: 12px; display: block; }
+/* wordmark hierarchy (Cesar, 2026-12-17): the brand is FORM KING —
+   "PDF" rides small as a suffix so the name reads Form King first */
+.brand-name { display: inline-flex; align-items: baseline; }
+.brand-pdf {
+  font-size: 0.55em; font-weight: 600; color: var(--muted);
+  letter-spacing: 0.05em; margin-left: 0.22em;
 }
-.header-cta:hover { background: var(--navy-dark); text-decoration: none; }
-
+.foot-king { width: 52px; height: 52px; border-radius: 10px; display: block; }
+/* top nav links + hamburger REMOVED (Cesar, 2026-12-18 00:35 PT):
+   the header carries wordmark + search + Cart + Etsy only. */
+/* side-scroll gallery (Option D, Cesar 2026-12-17): every included
+   document in one swipeable strip at the TOP of the product page */
+.strip-gallery {
+  display: flex; gap: 0.8rem; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 0.2rem 0.1rem 0.7rem; -webkit-overflow-scrolling: touch;
+}
+.strip-slide { flex: 0 0 auto; width: min(80%, 460px); scroll-snap-align: start; margin: 0; }
+.strip-slide img {
+  width: 100%; height: 360px; object-fit: contain; background: #fff;
+  border: 1px solid var(--line); border-radius: 12px; display: block;
+}
+.strip-slide figcaption { color: var(--muted); font-size: 0.84rem; margin-top: 0.4rem; }
+@media (max-width: 640px) {
+  .strip-slide { width: 84%; }
+  .strip-slide img { height: 300px; }
+}
+/* zoom lightbox (Cesar's law, 2026-12-17): every gallery picture zooms */
+.strip-img { cursor: zoom-in; }
+.strip-img:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+.fk-lightbox {
+  position: fixed; inset: 0; z-index: 1000; background: rgba(9, 13, 22, .95);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.fk-lightbox[hidden] { display: none; }
+.fk-lb-stage {
+  flex: 1 1 auto; width: 100%; min-height: 0; display: flex;
+  align-items: center; justify-content: center; overflow: hidden; touch-action: none;
+}
+.fk-lb-img {
+  max-width: 96vw; max-height: 100%; object-fit: contain; background: #fff;
+  border-radius: 8px; cursor: zoom-in; user-select: none; -webkit-user-select: none;
+  -webkit-user-drag: none; will-change: transform;
+}
+.fk-lb-cap {
+  color: #eef2f8; font-size: 0.98rem; text-align: center;
+  margin: 0.6rem 1rem 0.1rem; max-width: 60rem;
+}
+.fk-lb-meta { color: #a9bcd6; font-size: 0.84rem; margin: 0.15rem 1rem 0.9rem; text-align: center; }
+.fk-lb-count { font-weight: 700; color: #fff; margin-right: 0.8rem; }
+.fk-lb-btn {
+  position: absolute; display: flex; align-items: center; justify-content: center;
+  width: 52px; height: 52px; border-radius: 999px; border: 1px solid rgba(255,255,255,.55);
+  background: rgba(13,20,34,.45); color: #fff; font-size: 1.7rem; line-height: 1;
+  cursor: pointer; z-index: 2; padding: 0;
+}
+.fk-lb-btn:hover { background: rgba(13,20,34,.65); }
+.fk-lb-close { top: 14px; right: 14px; }
+.fk-lb-prev { left: 14px; top: 50%; transform: translateY(-50%); }
+.fk-lb-next { right: 14px; top: 50%; transform: translateY(-50%); }
+.fk-lb-zoom { position: absolute; right: 14px; bottom: 64px; display: flex; gap: 8px; }
+.fk-lb-zoom .fk-lb-btn { position: static; width: 46px; height: 46px; font-size: 1.4rem; }
+@media (max-width: 640px) {
+  .fk-lb-btn { width: 46px; height: 46px; font-size: 1.45rem; }
+  .fk-lb-prev { left: 8px; } .fk-lb-next { right: 8px; }
+  .fk-lb-img { max-width: 100vw; }
+  .fk-lb-hint { display: none; }
+}
 main { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem 3.5rem; }
 section { margin-top: 3rem; }
 section:first-child { margin-top: 0; }
@@ -95,6 +153,48 @@ section:first-child { margin-top: 0; }
   margin: 1.1rem 0 0; letter-spacing: 0.01em;
 }
 
+/* header search + typeahead (nav consult B1/B2, 2026-12-18) */
+.header-search {
+  position: relative; flex: 1 1 auto; max-width: 340px; margin-left: 0.5rem;
+  display: flex; align-items: center; gap: 0.45rem;
+  background: #fff; border: 1px solid var(--line); border-radius: 999px;
+  padding: 0.32rem 0.85rem;
+}
+.header-search .search-icon { width: 16px; height: 16px; color: var(--muted); flex: none; }
+.header-search input {
+  flex: 1; min-width: 0; border: 0; outline: none; font-size: 0.92rem;
+  color: var(--ink); background: transparent; padding: 0.3rem 0;
+}
+.hero-search { position: relative; }
+.search-suggest {
+  position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 90;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: var(--shadow-md); list-style: none; margin: 0; padding: 0.35rem;
+  text-align: left;
+}
+.search-suggest li a {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem;
+  padding: 0.5rem 0.6rem; border-radius: 9px; color: var(--body); font-size: 0.93rem;
+}
+.search-suggest li a:hover, .search-suggest li.active a { background: #eef2f7; text-decoration: none; }
+.search-suggest .ss-t { min-width: 0; }
+.search-suggest .ss-p { font-weight: 700; color: var(--ink); white-space: nowrap; }
+
+/* popular searches (nav consult B4, 2026-12-18) */
+.pop-searches {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;
+  justify-content: center; margin-top: 1rem;
+}
+.pop-searches .pop-label { color: var(--muted); font-size: 0.9rem; font-weight: 600; }
+
+/* .trust-band styles removed with the band itself (Cesar, 2026-12-18). */
+
+/* homepage category subheads (nav consult C3, 2026-12-18) */
+.chips-subhead {
+  color: var(--muted); font-size: 0.82rem; font-weight: 700;
+  letter-spacing: 0.09em; text-transform: uppercase; margin: 1.1rem 0 0.2rem;
+}
+
 /* sale badge on card thumbnails */
 .sale-badge {
   position: absolute; top: 10px; right: 10px; z-index: 2;
@@ -111,8 +211,10 @@ section:first-child { margin-top: 0; }
 /* closing CTA band */
 .cta-band {
   display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap;
-  background: var(--navy); border-radius: 18px; padding: 1.6rem 1.8rem; margin-top: 3rem;
+  background: var(--navy); color: #cfdaea;
+  border-radius: 18px; padding: 1.6rem 1.8rem; margin-top: 3rem;
 }
+.cta-band h2 { color: #fff; }
 .cta-band img { width: 84px; height: 84px; border-radius: 14px; display: block; }
 .cta-text { flex: 1; min-width: 220px; }
 .cta-text h2 { color: #fff; font-size: 1.3rem; }
@@ -146,6 +248,10 @@ section:first-child { margin-top: 0; }
   font-size: 0.88rem; font-weight: 500; cursor: pointer;
 }
 .chip-link:hover, .chip:hover { border-color: var(--navy); color: var(--navy); text-decoration: none; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.request-embed { max-width: 46rem; margin: 1.5rem auto 0; }
+.request-embed iframe { width: 100%; border: 0; }
+.tile-chips .chip-link { font-size: 0.95rem; padding: 0.5rem 0.95rem; }
 .chip.active { background: var(--navy); border-color: var(--navy); color: #fff; }
 .hero-stats {
   text-align: center; color: var(--muted); font-size: 0.9rem; margin: 2rem 0 0;
@@ -230,6 +336,13 @@ section:first-child { margin-top: 0; }
 }
 .buy { background: var(--navy); color: #fff; }
 .buy:hover { background: var(--navy-dark); text-decoration: none; }
+.buy-here { background: var(--gold); color: #14161a; margin-top: 0.5rem;
+  font-weight: 700; font-size: 1rem; padding: 0.85rem 1.4rem; letter-spacing: 0.01em;
+  transition: background-color 0.15s ease, transform 0.15s ease; }
+.buy-here:hover { background: #ffd94d; text-decoration: none; transform: translateY(-1px); }
+/* red instant-download note beside the price (panel verdict, 2026-12-16) */
+.dl-note { color: #c1272d; font-weight: 700; font-size: 0.85rem; margin-left: 0.45em; }
+.buy-price .dl-note { font-size: 1rem; }
 .btn { background: #fff; color: var(--navy); border-color: #ccd4df; }
 .btn:hover { border-color: var(--navy); text-decoration: none; }
 
@@ -266,6 +379,28 @@ ol.steps li { margin: 0.55rem 0; }
 ul.ticks { max-width: 62rem; }
 ul.ticks li { margin: 0.4rem 0; }
 .prose { max-width: 62rem; }
+.prose h2 { margin: 1.5rem 0 0.5rem; font-size: 1.28rem; }
+.prose p { margin: 0.55rem 0; line-height: 1.58; }
+.prose ol, .prose ul { margin: 0.5rem 0 0.9rem; padding-left: 1.4rem; }
+.prose li { margin: 0.45rem 0; line-height: 1.55; }
+.prose li strong { color: var(--ink); }
+
+/* guides hub */
+.guide-cta {
+  background: #edf1f7; border: 1px solid var(--line); border-radius: 16px;
+  padding: 1.4rem 1.6rem; margin: 2.2rem 0 0.6rem; max-width: 62rem;
+}
+.guide-cta h2 { margin: 0 0 0.4rem; font-size: 1.22rem; color: var(--navy); }
+.guide-cta p { margin: 0 0 0.9rem; line-height: 1.55; }
+.guide-cta .buy { display: inline-block; padding: 0.7rem 1.4rem; border-radius: 10px; font-weight: 700; }
+.guide-free {
+  background: #fdf6e0; border: 1px solid #e8d48a; border-radius: 12px;
+  padding: 0.9rem 1.2rem; margin: 1.4rem 0; max-width: 62rem; line-height: 1.55;
+}
+.guide-card p { color: var(--muted); line-height: 1.5; }
+.guide-cta .guide-hero { margin: 1rem 0 0; font-size: 0.95rem; }
+.hero-strip-links { font-size: 1.02rem; line-height: 1.8; }
+.foot-links a { font-weight: 600; }
 .fineprint { color: var(--muted); font-size: 0.88rem; }
 
 /* package page */
@@ -383,7 +518,7 @@ ul.included a { font-weight: 550; }
 .site-footer { background: var(--panel); border-top: 1px solid var(--line); margin-top: 1rem; }
 .foot-grid {
   max-width: 1200px; margin: 0 auto; padding: 2.4rem 1.25rem 0.5rem;
-  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem;
 }
 .foot-brand { display: flex; align-items: center; gap: 0.55rem; color: var(--ink); font-weight: 800; font-size: 1.05rem; margin: 0 0 0.6rem; }
 .foot-col p { color: var(--muted); font-size: 0.93rem; max-width: 26rem; margin: 0; }
@@ -403,21 +538,32 @@ ul.included a { font-weight: 550; }
   .form-layout { grid-template-columns: 1fr; }
   .product-layout { grid-template-columns: 1fr; }
   .foot-grid { grid-template-columns: 1fr 1fr; }
+  /* header under ~900px: brand + Cart on the first row, the search
+     field takes its own full-width row (order 3). The top nav links and
+     the Menu toggle were removed entirely (Cesar, 2026-12-18). */
+  .header-in { gap: 1rem; position: relative; flex-wrap: wrap; }
+  .header-search { order: 3; flex: 1 1 100%; max-width: none; margin-left: 0; }
 }
 @media (max-width: 640px) {
-  .main-nav { display: none; }
-  .header-in { gap: 0.8rem; }
-  .hero { grid-template-columns: 1fr; text-align: center; gap: 1.4rem; }
-  .hero-king { order: -1; }
-  .hero-king img { margin: 0 auto; width: 170px; }
-  .hero.compact .hero-king img { width: 130px; }
-  .hero-text .hero-search { margin-left: auto; }
-  .hero-text .hero-chips, .hero-text .chips { justify-content: center; }
-  .hero-sub { margin-left: auto; margin-right: auto; }
+  .brand { font-size: 1rem; gap: 0.45rem; }
+  .brand-icon { width: 32px; height: 32px; border-radius: 9px; }
+  .header-in { gap: 0.6rem; padding: 0.85rem 0.75rem; flex-wrap: wrap; }
+  /* Option D slim mobile hero (2026-12-17): the ~250px mascot stack ate
+     the whole first phone screen — mascot now sits small beside the
+     headline so categories/products show above the fold. */
+  .hero { grid-template-columns: auto minmax(0, 1fr); text-align: left; gap: 0.9rem; align-items: center; }
+  .hero-king { order: 0; grid-column: 1; grid-row: 1; }
+  .hero-text { grid-column: 2; grid-row: 1; min-width: 0; }
+  .hero-king img { margin: 0; width: 92px; }
+  .hero.compact .hero-king img { width: 76px; }
+  .hero h1 { font-size: 1.5rem; }
+  .hero-text .hero-search { margin-left: 0; }
+  .hero-text .hero-chips, .hero-text .chips { justify-content: flex-start; }
+  .hero-sub { margin-left: 0; margin-right: 0; font-size: 0.98rem; }
   .cta-band { flex-direction: column; text-align: center; }
   .grid, .grid.cats, .lib-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0.9rem; }
   .card-thumb img { height: 120px; }
-  .hero { padding-top: 2.2rem; }
+  .hero { padding-top: 1.3rem; padding-bottom: 1.1rem; }
   .hero-search { flex-wrap: wrap; border-radius: 18px; padding: 0.6rem; }
   .hero-search button { width: 100%; }
   .buy-panel { flex-direction: column; align-items: stretch; text-align: center; }
@@ -426,6 +572,92 @@ ul.included a { font-weight: 550; }
   .foot-grid { grid-template-columns: 1fr; }
   ul.included { grid-template-columns: 1fr; }
 }
+/* header actions — the Cart button, top-right (the header's Etsy shop
+   link was removed with the rest of the header furniture, Cesar
+   2026-12-18; the header now holds wordmark + search + Cart only) */
+.header-actions { margin-left: auto; display: flex; align-items: center; gap: 0.6rem; flex: 0 0 auto; }
+.cart-btn {
+  background: #fff; color: var(--navy); border: 1px solid #ccd4df; cursor: pointer;
+  font-weight: 600; font-size: 0.9rem; padding: 0.55rem 1.05rem; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 0.45rem; white-space: nowrap;
+  position: relative;
+}
+.cart-btn:hover { border-color: var(--navy); }
+.cart-count {
+  background: var(--gold); color: #14161a; font-weight: 800; font-size: 0.78rem;
+  min-width: 1.35rem; height: 1.35rem; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center; padding: 0 0.3rem;
+  /* corner badge: appearing/disappearing must never change the button's
+     width — an inline badge widened the button and re-crowded the header */
+  position: absolute; top: -7px; right: -7px;
+}
+.cart-count[hidden] { display: none; }
+
+/* small screens: slimmer Cart button so brand + Cart + Etsy share the row
+   (the full-size cluster compressed the wordmark and the Cart button sat
+   on top of "PDF" — Cesar, 2026-12-16) */
+@media (max-width: 640px) {
+  .header-actions { gap: 0.5rem; }
+  .cart-btn { font-size: 0.85rem; padding: 0.5rem 0.7rem; }
+}
+
+/* add-to-cart — the outline sibling of the gold quick-buy button */
+.add-cart { background: #fff; color: var(--navy); border-color: var(--navy); margin-top: 0.5rem; }
+.add-cart:hover { background: #edf1f7; text-decoration: none; }
+.card-actions .add-cart { width: 100%; text-align: center; }
+.form-buy .buy, .buy-side .buy { margin-top: 0.5rem; }
+
+/* cart drawer */
+body.cart-open { overflow: hidden; }
+.cart-overlay {
+  position: fixed; inset: 0; background: rgba(10, 15, 25, .48); z-index: 90;
+}
+.cart-drawer {
+  position: fixed; top: 0; right: 0; z-index: 100; height: 100dvh;
+  width: min(410px, 94vw); background: #fff; box-shadow: var(--shadow-md);
+  padding: 1.2rem 1.3rem 1.6rem; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 0.9rem;
+}
+.cart-overlay[hidden], .cart-drawer[hidden] { display: none !important; }
+.cart-head { display: flex; align-items: center; justify-content: space-between; }
+.cart-head h2 { font-size: 1.3rem; font-weight: 800; }
+.cart-close {
+  background: none; border: 0; font-size: 1.7rem; line-height: 1; cursor: pointer;
+  color: var(--muted); padding: 0.2rem 0.4rem;
+}
+.cart-close:hover { color: var(--ink); }
+.cart-item {
+  display: flex; align-items: center; gap: 0.7rem;
+  border-bottom: 1px solid var(--line); padding: 0.7rem 0;
+}
+.cart-item-info { flex: 1; min-width: 0; }
+.cart-item-name { font-weight: 650; color: var(--ink); margin: 0; font-size: 0.95rem; }
+.cart-item-price { color: var(--muted); margin: 0.1rem 0 0; font-size: 0.88rem; }
+.cart-qty { display: inline-flex; align-items: center; gap: 0.45rem; }
+.cart-qty button {
+  width: 1.7rem; height: 1.7rem; border-radius: 8px; cursor: pointer;
+  border: 1px solid #ccd4df; background: #fff; color: var(--navy);
+  font-size: 1rem; font-weight: 700; line-height: 1;
+}
+.cart-qty button:hover { border-color: var(--navy); }
+.cart-qty span { min-width: 1.1rem; text-align: center; font-weight: 650; }
+.cart-remove {
+  background: none; border: 0; cursor: pointer; color: #b3261e;
+  font-size: 0.85rem; font-weight: 600; padding: 0.2rem;
+}
+.cart-empty { color: var(--muted); }
+.cart-foot { border-top: 1px solid var(--line); padding-top: 1rem; margin-top: auto; }
+.cart-total-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 1.05rem; margin: 0 0 0.8rem;
+}
+.cart-total-row strong { font-size: 1.3rem; color: var(--ink); }
+.cart-checkout { width: 100%; text-align: center; margin-top: 0; }
+.cart-checkout:disabled { opacity: .6; cursor: wait; }
+.cart-msg { color: #b3261e; font-size: 0.9rem; min-height: 1.2em; margin: 0.6rem 0 0; }
+.cart-note { color: var(--muted); font-size: 0.82rem; margin: 0.5rem 0 0; }
+[data-delivery-list] .buy { margin-top: 0.4rem; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
