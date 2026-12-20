@@ -26743,6 +26743,591 @@
       "price_cents": 299,
       "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-40061-fill-out-checklist-selection-of-most-representative-comparable-replacement-dwelling-for-computing-a-replacement-housing-payment-cpd-8e831a4446e118489835104302b01f9e57c68d0eb47e4a11.zip",
       "zip": "form-hud-40061-fill-out-checklist-selection-of-most-representative-comparable-replacement-dwelling-for-computing-a-replacement-housing-payment-cpd.zip"
+    },
+    "g3128": {
+      "name": "Form HUD-40072 Fill-Out Checklist (Claim for Rental Or Purchase Assistance (Under Sec. 104(d) of Housing and Community Dev. Act of 1974, as amended))",
+      "code": "HUD-40072",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-40072-fill-out-checklist-claim-for-rental-or-purchase-assistance-under-sec-104-d-of-housing-and-community-dev-act-of-1974-as-amended-27e5a26c6cdc00eb0edd6c9e292a3887f3f84bda4f893d1a.zip",
+      "zip": "form-hud-40072-fill-out-checklist-claim-for-rental-or-purchase-assistance-under-sec-104-d-of-housing-and-community-dev-act-of-1974-as-amended.zip"
+    },
+    "g3129": {
+      "name": "Form HUD-40076 Fill-Out Checklist (40076 lga)",
+      "code": "HUD-40076",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-40076-fill-out-checklist-40076-lga-dee47834636886d60bdca676d867e4781b7b6ed5e2acfd94.zip",
+      "zip": "form-hud-40076-fill-out-checklist-40076-lga.zip"
+    },
+    "g3130": {
+      "name": "Form HUD-40107 Fill-Out Checklist (Annual Performance Report)",
+      "code": "HUD-40107",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-40107-fill-out-checklist-annual-performance-report-6fbb2a28740063823b3c6cb6637ad6e731a6537fb91c831c.zip",
+      "zip": "form-hud-40107-fill-out-checklist-annual-performance-report.zip"
+    },
+    "g3131": {
+      "name": "Form HUD-40119 Fill-Out Checklist (40119)",
+      "code": "HUD-40119",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-40119-fill-out-checklist-40119-0066c40ab59bf6cefc83d435cfd7510be260ae3f84f62d83.zip",
+      "zip": "form-hud-40119-fill-out-checklist-40119.zip"
+    },
+    "g3132": {
+      "name": "Form HUD-40122 Fill-Out Checklist (Section 108 Loan Guarantee State Certifications Related to Nonentitlement Public Entities)",
+      "code": "HUD-40122",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-40122-fill-out-checklist-section-108-loan-guarantee-state-certifications-related-to-nonentitlement-public-entities-43f4da2706605e765fce1dc4b34b24c3f94fe0bce5edfa8e.zip",
+      "zip": "form-hud-40122-fill-out-checklist-section-108-loan-guarantee-state-certifications-related-to-nonentitlement-public-entities.zip"
+    },
+    "g3133": {
+      "name": "Form HUD-40123 Fill-Out Checklist (40123)",
+      "code": "HUD-40123",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-40123-fill-out-checklist-40123-3ef23956cf0152d81e9913539358b5e30868fb130f8b12b6.zip",
+      "zip": "form-hud-40123-fill-out-checklist-40123.zip"
+    },
+    "g3134": {
+      "name": "Form HUD-40150 Fill-Out Checklist (Verification of State CDBG Program Grants Closed-out)",
+      "code": "HUD-40150",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-40150-fill-out-checklist-verification-of-state-cdbg-program-grants-closed-out-02132588f772a2b022089540be373d9ca6af22447a30a10e.zip",
+      "zip": "form-hud-40150-fill-out-checklist-verification-of-state-cdbg-program-grants-closed-out.zip"
+    },
+    "g3135": {
+      "name": "Hawaii Bid Protest Forms Kit Fill-Out Checklist",
+      "code": "Hawaii Bid Protest Forms Kit",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 2499,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hawaii-bid-protest-forms-kit-fill-out-checklist-hawaii-bid-protest-forms-kit-a5563c8709a4c76820df9d1fcd2eaa3e0158aa0bf4d51fa9.zip",
+      "zip": "form-hawaii-bid-protest-forms-kit-fill-out-checklist-hawaii-bid-protest-forms-kit.zip"
+    },
+    "g3136": {
+      "name": "Form HUD-40151 Fill-Out Checklist (State CDBG Program Grant Close-out Certification)",
+      "code": "HUD-40151",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-40151-fill-out-checklist-state-cdbg-program-grant-close-out-certification-ce00082daee74af35d0483c6a8e6d1a5ae99537da9933f88.zip",
+      "zip": "form-hud-40151-fill-out-checklist-state-cdbg-program-grant-close-out-certification.zip"
+    },
+    "g3137": {
+      "name": "Form HUD-40152 Fill-Out Checklist (Closeout Agreement)",
+      "code": "HUD-40152",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-40152-fill-out-checklist-closeout-agreement-be0281355700a552bbdbe19155e2a5616bc96aa769646392.zip",
+      "zip": "form-hud-40152-fill-out-checklist-closeout-agreement.zip"
+    },
+    "g3138": {
+      "name": "Form HUD-40153 Fill-Out Checklist (State CDBG Closeout Checklist)",
+      "code": "HUD-40153",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-40153-fill-out-checklist-state-cdbg-closeout-checklist-c21b79b4bbdefb3b3c6f0d28da008657bfc3585c1b9094a2.zip",
+      "zip": "form-hud-40153-fill-out-checklist-state-cdbg-closeout-checklist.zip"
+    },
+    "g3139": {
+      "name": "Form HUD-40154 Fill-Out Checklist (Entitlement Grant Closeout and Recapture of Unspent Grant Funds Community Development Block Grant - Recovery)",
+      "code": "HUD-40154",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-40154-fill-out-checklist-entitlement-grant-closeout-and-recapture-of-unspent-grant-funds-community-development-block-grant-recovery-01ad246c4337e1accf10675596dc47a114b66dba7de0c3e0.zip",
+      "zip": "form-hud-40154-fill-out-checklist-entitlement-grant-closeout-and-recapture-of-unspent-grant-funds-community-development-block-grant-recovery.zip"
+    },
+    "g3140": {
+      "name": "Form HUD-40155 Fill-Out Checklist (Microsoft Word - 40155.)",
+      "code": "HUD-40155",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-40155-fill-out-checklist-microsoft-word-40155-90204fe4eab971d699e86bd2b7cd52e264a90861bb1d67b7.zip",
+      "zip": "form-hud-40155-fill-out-checklist-microsoft-word-40155.zip"
+    },
+    "g3141": {
+      "name": "Form HUD-40156 Fill-Out Checklist (Community Development Block Grant - Recovery (CDBG-R) Program Grantee Closeout Certification)",
+      "code": "HUD-40156",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-40156-fill-out-checklist-community-development-block-grant-recovery-cdbg-r-program-grantee-closeout-certification-4c75c5767f1ca38cf2eacf2aa1ad320b00663ff7aedf9aaa.zip",
+      "zip": "form-hud-40156-fill-out-checklist-community-development-block-grant-recovery-cdbg-r-program-grantee-closeout-certification.zip"
+    },
+    "g3142": {
+      "name": "Form HUD-40157 Fill-Out Checklist (Microsoft Word - 40157)",
+      "code": "HUD-40157",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-40157-fill-out-checklist-microsoft-word-40157-d71428e727e7ca41652f34935798f1de91f2946a51106f83.zip",
+      "zip": "form-hud-40157-fill-out-checklist-microsoft-word-40157.zip"
+    },
+    "g3143": {
+      "name": "Form HUD-40158 Fill-Out Checklist (Grant Closeout Agreement For Entitlement Community Development Block Grant-Recovery Program)",
+      "code": "HUD-40158",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-40158-fill-out-checklist-grant-closeout-agreement-for-entitlement-community-development-block-grant-recovery-program-5631d14104c1fed89c1544932ae03455e9ca826b25c57438.zip",
+      "zip": "form-hud-40158-fill-out-checklist-grant-closeout-agreement-for-entitlement-community-development-block-grant-recovery-program.zip"
+    },
+    "g3144": {
+      "name": "Form HUD-40159 Fill-Out Checklist (Grant Closeout Agreement For State Community Development Block Grant-Recovery Program)",
+      "code": "HUD-40159",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-40159-fill-out-checklist-grant-closeout-agreement-for-state-community-development-block-grant-recovery-program-bf1235918a97f43f72525d1f8912aa826f644634dcafb6ab.zip",
+      "zip": "form-hud-40159-fill-out-checklist-grant-closeout-agreement-for-state-community-development-block-grant-recovery-program.zip"
+    },
+    "g3145": {
+      "name": "Form HUD-40162 Fill-Out Checklist (Closeout Certification)",
+      "code": "HUD-40162",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-40162-fill-out-checklist-closeout-certification-22852dbd9568e8d0bced867e20f650284eac3d8cbe213df9.zip",
+      "zip": "form-hud-40162-fill-out-checklist-closeout-certification.zip"
+    },
+    "g3146": {
+      "name": "Form HUD-40163 Fill-Out Checklist (Example Of Letter To Be Attached To Financial Report)",
+      "code": "HUD-40163",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-40163-fill-out-checklist-example-of-letter-to-be-attached-to-financial-report-b625fa0b057a6695df79e3fab8bde78b83b06d0ca64668a3.zip",
+      "zip": "form-hud-40163-fill-out-checklist-example-of-letter-to-be-attached-to-financial-report.zip"
+    },
+    "g3147": {
+      "name": "Form HUD-40164 Fill-Out Checklist (Grant Closeout Agreement For Community Development Block Grant Disaster Recovery Program)",
+      "code": "HUD-40164",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-40164-fill-out-checklist-grant-closeout-agreement-for-community-development-block-grant-disaster-recovery-program-9b97e87e42be104046c71c7db52636dd596114a01fccd8d6.zip",
+      "zip": "form-hud-40164-fill-out-checklist-grant-closeout-agreement-for-community-development-block-grant-disaster-recovery-program.zip"
+    },
+    "g3148": {
+      "name": "Form HUD-40932 Fill-Out Checklist (Presidential Management Intern Trainee Self-Evaluation Report)",
+      "code": "HUD-40932",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-40932-fill-out-checklist-presidential-management-intern-trainee-self-evaluation-report-23479768747e2485ca36f56c68c69b137b24322a87e5d2a4.zip",
+      "zip": "form-hud-40932-fill-out-checklist-presidential-management-intern-trainee-self-evaluation-report.zip"
+    },
+    "g3149": {
+      "name": "Form HUD-50002 Fill-Out Checklist (50002.pdf)",
+      "code": "HUD-50002",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-50002-fill-out-checklist-50002-pdf-d35f70855b69be6a793e58ed5964753c61625fb0c47ad545.zip",
+      "zip": "form-hud-50002-fill-out-checklist-50002-pdf.zip"
+    },
+    "g3150": {
+      "name": "Form HUD-50070 Fill-Out Checklist (Certification for a Drug-Free Workplace)",
+      "code": "HUD-50070",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-50070-fill-out-checklist-certification-for-a-drug-free-workplace-fa5461eda5e5e42ca51e84e6b65b557bab3149a786fb0a58.zip",
+      "zip": "form-hud-50070-fill-out-checklist-certification-for-a-drug-free-workplace.zip"
+    },
+    "g3151": {
+      "name": "Form HUD-50071 Fill-Out Checklist (Certification of Payments to Influence Federal Transactions)",
+      "code": "HUD-50071",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-50071-fill-out-checklist-certification-of-payments-to-influence-federal-transactions-a5abcd2ce547f194edcffbbf18221cbd09dc4fefdcf77976.zip",
+      "zip": "form-hud-50071-fill-out-checklist-certification-of-payments-to-influence-federal-transactions.zip"
+    },
+    "g3152": {
+      "name": "Form HUD-50072 Fill-Out Checklist (Public reporting burden for this collection of information is estimated to average X hours per response, including the time for reviewing in)",
+      "code": "HUD-50072",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-50072-fill-out-checklist-public-reporting-burden-for-this-collection-of-information-is-estimated-to-average-x-hours-per-response-including-the-time-for-reviewing-in-90496e13cf231119e37dfde9d42ad4e32eca67d41f5717e8.zip",
+      "zip": "form-hud-50072-fill-out-checklist-public-reporting-burden-for-this-collection-of-information-is-estimated-to-average-x-hours-per-response-including-the-time-for-reviewing-in.zip"
+    },
+    "g3153": {
+      "name": "Form HUD-50078 Fill-Out Checklist (HUD Benchmarking)",
+      "code": "HUD-50078",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-50078-fill-out-checklist-hud-benchmarking-a91771ebf0332aac51f9d880f960f1f38185abe488b3a478.zip",
+      "zip": "form-hud-50078-fill-out-checklist-hud-benchmarking.zip"
+    },
+    "g3154": {
+      "name": "Form HUD-50139 Fill-Out Checklist ((.pdf))",
+      "code": "HUD-50139",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-50139-fill-out-checklist-pdf-c79ac0d7adde4c2fafb4c43f5922c20b268805da58ac07ab.zip",
+      "zip": "form-hud-50139-fill-out-checklist-pdf.zip"
+    },
+    "g3155": {
+      "name": "Form HUD-50151 Fill-Out Checklist (Data Collection for EnVision Center Inspection Sites)",
+      "code": "HUD-50151",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-50151-fill-out-checklist-data-collection-for-envision-center-inspection-sites-59e1c1574345e76ba23d39a27ab29efc2d51faea00f9b482.zip",
+      "zip": "form-hud-50151-fill-out-checklist-data-collection-for-envision-center-inspection-sites.zip"
+    },
+    "g3156": {
+      "name": "Form HUD-50153 Fill-Out Checklist (.pdf)",
+      "code": "HUD-50153",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-50153-fill-out-checklist-pdf-d2e4ea76945dfe937e501671b0b81f8a46e6bf86136834cd.zip",
+      "zip": "form-hud-50153-fill-out-checklist-pdf.zip"
+    },
+    "g3157": {
+      "name": "Form HUD-50157 Fill-Out Checklist (MIXED-FINANCE DEVELOPMENT PROPOSAL)",
+      "code": "HUD-50157",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-50157-fill-out-checklist-mixed-finance-development-proposal-99065fcdad1c4cbc20e97541da6c427c2345b4b18d8f633e.zip",
+      "zip": "form-hud-50157-fill-out-checklist-mixed-finance-development-proposal.zip"
+    },
+    "g3158": {
+      "name": "Form HUD-50164 Fill-Out Checklist (HUD-50164 Unexploded Ordnance Hazards Disclosure - Waikaloa Maneuver Area (WMA))",
+      "code": "HUD-50164",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-50164-fill-out-checklist-hud-50164-unexploded-ordnance-hazards-disclosure-waikaloa-maneuver-area-wma-8634d55913780a574f1845d078ccf350997470a2f717db16.zip",
+      "zip": "form-hud-50164-fill-out-checklist-hud-50164-unexploded-ordnance-hazards-disclosure-waikaloa-maneuver-area-wma.zip"
+    },
+    "g3159": {
+      "name": "Form HUD-51000 Fill-Out Checklist (Schedule of Amounts for Contract Payments)",
+      "code": "HUD-51000",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-51000-fill-out-checklist-schedule-of-amounts-for-contract-payments-5b8fc380e4ec5853f1c3bcd2b14f15658c30bfc51ca472a1.zip",
+      "zip": "form-hud-51000-fill-out-checklist-schedule-of-amounts-for-contract-payments.zip"
+    },
+    "g3160": {
+      "name": "Form HUD-51001 Fill-Out Checklist (Microsoft Word - HUD 51001.docx)",
+      "code": "HUD-51001",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-51001-fill-out-checklist-microsoft-word-hud-51001-docx-4496b0a5a996d551245d4204e0687b86e16ed6625508fba8.zip",
+      "zip": "form-hud-51001-fill-out-checklist-microsoft-word-hud-51001-docx.zip"
+    },
+    "g3161": {
+      "name": "Form HUD-51002 Fill-Out Checklist (Schedule of Change Orders)",
+      "code": "HUD-51002",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-51002-fill-out-checklist-schedule-of-change-orders-83b5b29e41fee06513cdb5dad4c677147b12b79217b46faa.zip",
+      "zip": "form-hud-51002-fill-out-checklist-schedule-of-change-orders.zip"
+    },
+    "g3162": {
+      "name": "Form HUD-51003 Fill-Out Checklist (Schedule of Materials Stored)",
+      "code": "HUD-51003",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-51003-fill-out-checklist-schedule-of-materials-stored-e829fce25fff946f5fde7989e1cece55b1d624fefcff6fe3.zip",
+      "zip": "form-hud-51003-fill-out-checklist-schedule-of-materials-stored.zip"
+    },
+    "g3163": {
+      "name": "Form HUD-51004 Fill-Out Checklist (Summary of Materials Stored)",
+      "code": "HUD-51004",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-51004-fill-out-checklist-summary-of-materials-stored-8fca952f8dd5135e6cf6978dae55828132a1336baced9c5d.zip",
+      "zip": "form-hud-51004-fill-out-checklist-summary-of-materials-stored.zip"
+    },
+    "g3164": {
+      "name": "Form HUD-51915 Fill-Out Checklist (Microsoft Word - HUD 51915 OGC change 1 16 2020.docx)",
+      "code": "HUD-51915",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-51915-fill-out-checklist-microsoft-word-hud-51915-ogc-change-1-16-2020-docx-dfac19350adbb95f099c8d085719544a6b3585bf0a012724.zip",
+      "zip": "form-hud-51915-fill-out-checklist-microsoft-word-hud-51915-ogc-change-1-16-2020-docx.zip"
+    },
+    "g3165": {
+      "name": "Form HUD-52158 Fill-Out Checklist (HUD-52158 Maintenance Wage Rate Determination_Final)",
+      "code": "HUD-52158",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52158-fill-out-checklist-hud-52158-maintenance-wage-rate-determination-final-63e4e91f90df7f695882f0d75875323514fe18ca117ece35.zip",
+      "zip": "form-hud-52158-fill-out-checklist-hud-52158-maintenance-wage-rate-determination-final.zip"
+    },
+    "g3166": {
+      "name": "Form HUD-52396 Fill-Out Checklist (Analysis of Proposed Main Construction Contract)",
+      "code": "HUD-52396",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52396-fill-out-checklist-analysis-of-proposed-main-construction-contract-d5f696fca9dcc9769851db26afab20967e82f829d6052363.zip",
+      "zip": "form-hud-52396-fill-out-checklist-analysis-of-proposed-main-construction-contract.zip"
+    },
+    "g3167": {
+      "name": "Form HUD-52427 Fill-Out Checklist (Actual Development Cost Certificate)",
+      "code": "HUD-52427",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52427-fill-out-checklist-actual-development-cost-certificate-1421dccfa0a34c90dc08767b28664e03d6306acc9943f956.zip",
+      "zip": "form-hud-52427-fill-out-checklist-actual-development-cost-certificate.zip"
+    },
+    "g3168": {
+      "name": "Form HUD-52482 Fill-Out Checklist (Guide Form of Turnkey Developer's Packet)",
+      "code": "HUD-52482",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52482-fill-out-checklist-guide-form-of-turnkey-developer-s-packet-e90eaecb85c8581b30dbf32523c268296b6014ec02b940ca.zip",
+      "zip": "form-hud-52482-fill-out-checklist-guide-form-of-turnkey-developer-s-packet.zip"
+    },
+    "g3169": {
+      "name": "Form HUD-52485 Fill-Out Checklist (Demonstration of Financial Feasibility)",
+      "code": "HUD-52485",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52485-fill-out-checklist-demonstration-of-financial-feasibility-f6a9d9e5d9d723661530cc95796525413df9a98a8c4334bd.zip",
+      "zip": "form-hud-52485-fill-out-checklist-demonstration-of-financial-feasibility.zip"
+    },
+    "g3170": {
+      "name": "Form HUD-52515 Fill-Out Checklist (Funding Application)",
+      "code": "HUD-52515",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52515-fill-out-checklist-funding-application-24f1367f4409ba6c762c0c96b69dbb10168fda2a6071cb84.zip",
+      "zip": "form-hud-52515-fill-out-checklist-funding-application.zip"
+    },
+    "g3171": {
+      "name": "Form HUD-52532 Fill-Out Checklist (PBV HAP Contract Rider - Rehabilitated Housing)",
+      "code": "HUD-52532",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52532-fill-out-checklist-pbv-hap-contract-rider-rehabilitated-housing-c2dd57bb51f7defbc3440dc9b80b0c405a66bb07611c0184.zip",
+      "zip": "form-hud-52532-fill-out-checklist-pbv-hap-contract-rider-rehabilitated-housing.zip"
+    },
+    "g3172": {
+      "name": "Form HUD-52535 Fill-Out Checklist (PBV PHA-owned Certification Rider - Rehabilitated Housing)",
+      "code": "HUD-52535",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52535-fill-out-checklist-pbv-pha-owned-certification-rider-rehabilitated-housing-4a58b018f4fec2e5824ef4f6688775a1825be60e051acdfd.zip",
+      "zip": "form-hud-52535-fill-out-checklist-pbv-pha-owned-certification-rider-rehabilitated-housing.zip"
+    },
+    "g3173": {
+      "name": "Form HUD-52564 Fill-Out Checklist (Operating Budget)",
+      "code": "HUD-52564",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52564-fill-out-checklist-operating-budget-20fda7bb2fba5f35a1322b32f09294b33c2f9123ea3cc7c1.zip",
+      "zip": "form-hud-52564-fill-out-checklist-operating-budget.zip"
+    },
+    "g3174": {
+      "name": "Form HUD-52639 Fill-Out Checklist (PHA-Owned Certification - Tenant Based Assistance)",
+      "code": "HUD-52639",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52639-fill-out-checklist-pha-owned-certification-tenant-based-assistance-aee2cd9a930167042694dfef6bdb7c2705a950ba03a6f70a.zip",
+      "zip": "form-hud-52639-fill-out-checklist-pha-owned-certification-tenant-based-assistance.zip"
+    },
+    "g3175": {
+      "name": "Form HUD-52642 Fill-Out Checklist (Housing Assistance Payments Contract Manufactured Home Space Rental Section 8 Tenant-Based Assistance Housing Choice Voucher Program)",
+      "code": "HUD-52642",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52642-fill-out-checklist-housing-assistance-payments-contract-manufactured-home-space-rental-section-8-tenant-based-assistance-housing-choice-voucher-program-c2449f95387d54c97dd7f73b0f4dc01944c30a11d6c0156a.zip",
+      "zip": "form-hud-52642-fill-out-checklist-housing-assistance-payments-contract-manufactured-home-space-rental-section-8-tenant-based-assistance-housing-choice-voucher-program.zip"
+    },
+    "g3176": {
+      "name": "Form HUD-52646 Fill-Out Checklist (Voucher - Housing Choice Voucher Program)",
+      "code": "HUD-52646",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52646-fill-out-checklist-voucher-housing-choice-voucher-program-f7f03dfd1356a9a8dffa76059b4c4853e69b1bb82d917351.zip",
+      "zip": "form-hud-52646-fill-out-checklist-voucher-housing-choice-voucher-program.zip"
+    },
+    "g3177": {
+      "name": "Form HUD-52648 Fill-Out Checklist (Section 8 Management Assessment Program (SEMAP) Certification)",
+      "code": "HUD-52648",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52648-fill-out-checklist-section-8-management-assessment-program-semap-certification-29a2e58de99c04a882e1760fab323c45edad747c7c5f319a.zip",
+      "zip": "form-hud-52648-fill-out-checklist-section-8-management-assessment-program-semap-certification.zip"
+    },
+    "g3178": {
+      "name": "Form HUD-52649 Fill-Out Checklist (Statement of Homeowner Obligations Housing Choice Homeownership Voucher Program)",
+      "code": "HUD-52649",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52649-fill-out-checklist-statement-of-homeowner-obligations-housing-choice-homeownership-voucher-program-b519699ae67e6f8ce468134fad507b81b23ef189ab7503a7.zip",
+      "zip": "form-hud-52649-fill-out-checklist-statement-of-homeowner-obligations-housing-choice-homeownership-voucher-program.zip"
+    },
+    "g3179": {
+      "name": "Form HUD-52663 Fill-Out Checklist (Partial Payment of Annual Contributions)",
+      "code": "HUD-52663",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52663-fill-out-checklist-partial-payment-of-annual-contributions-8c93babc44e064d1011aa5ed69bc1cb061fa30ac8f1a6c31.zip",
+      "zip": "form-hud-52663-fill-out-checklist-partial-payment-of-annual-contributions.zip"
+    },
+    "g3180": {
+      "name": "Form HUD-52665 Fill-Out Checklist (Family Portability Information Section 8 Tenant-Based Assistance)",
+      "code": "HUD-52665",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52665-fill-out-checklist-family-portability-information-section-8-tenant-based-assistance-a952d14dbdde74ec4a5faffbd3fd5301ec37c9383e67a6ab.zip",
+      "zip": "form-hud-52665-fill-out-checklist-family-portability-information-section-8-tenant-based-assistance.zip"
+    },
+    "g3181": {
+      "name": "Form HUD-52667 Fill-Out Checklist (Utility Allowance Schedule)",
+      "code": "HUD-52667",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52667-fill-out-checklist-utility-allowance-schedule-4f79571166d80c437b669f952c05c1114ced0bba12534733.zip",
+      "zip": "form-hud-52667-fill-out-checklist-utility-allowance-schedule.zip"
+    },
+    "g3182": {
+      "name": "Form HUD-52670 Fill-Out Checklist (HUD52670-202D-v2.xlsx)",
+      "code": "HUD-52670",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52670-fill-out-checklist-hud52670-202d-v2-xlsx-267a03ba090d71bd0c409152496ae3325fd2f97df2422f58.zip",
+      "zip": "form-hud-52670-fill-out-checklist-hud52670-202d-v2-xlsx.zip"
+    },
+    "g3183": {
+      "name": "Form HUD-52681 Fill-Out Checklist (Voucher for Payment of Annual Contributions and Operating Statement)",
+      "code": "HUD-52681",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52681-fill-out-checklist-voucher-for-payment-of-annual-contributions-and-operating-statement-f5011be1ca53d768e61562669073b0d6bbc8337686d4473a.zip",
+      "zip": "form-hud-52681-fill-out-checklist-voucher-for-payment-of-annual-contributions-and-operating-statement.zip"
+    },
+    "g3184": {
+      "name": "Form HUD-52752 Fill-Out Checklist (HUD 52752 Certification of Consistency with the Indian Housing Plan)",
+      "code": "HUD-52752",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52752-fill-out-checklist-hud-52752-certification-of-consistency-with-the-indian-housing-plan-6b016266c887eb43d0c85aedd73fb5f6ad31866fbba6d764.zip",
+      "zip": "form-hud-52752-fill-out-checklist-hud-52752-certification-of-consistency-with-the-indian-housing-plan.zip"
+    },
+    "g3185": {
+      "name": "Form HUD-52753 Fill-Out Checklist (HUD 52753 Resident Opportunity and Self Sufficiency Service Coordinator Funding)",
+      "code": "HUD-52753",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52753-fill-out-checklist-hud-52753-resident-opportunity-and-self-sufficiency-service-coordinator-funding-95d69810c3f19a5f9750cb36346a1088cd6da7755eeca0c8.zip",
+      "zip": "form-hud-52753-fill-out-checklist-hud-52753-resident-opportunity-and-self-sufficiency-service-coordinator-funding.zip"
+    },
+    "g3186": {
+      "name": "Form HUD-52766 Fill-Out Checklist (Sample Business Plan For Applicants Of The ROSS Neighborhood Networks Funding Category)",
+      "code": "HUD-52766",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52766-fill-out-checklist-sample-business-plan-for-applicants-of-the-ross-neighborhood-networks-funding-category-6dd6731b1448c1282c93de9db8fd79e7743bd8fc3602edd3.zip",
+      "zip": "form-hud-52766-fill-out-checklist-sample-business-plan-for-applicants-of-the-ross-neighborhood-networks-funding-category.zip"
+    },
+    "g3187": {
+      "name": "Form HUD-52830 Fill-Out Checklist (HUD 52830.xls)",
+      "code": "HUD-52830",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52830-fill-out-checklist-hud-52830-xls-e28a1fc2ddfea67299357603e4fb5251f97fcea2d1d5599f.zip",
+      "zip": "form-hud-52830-fill-out-checklist-hud-52830-xls.zip"
+    },
+    "g3188": {
+      "name": "Form HUD-52833 Fill-Out Checklist (Management Needs Assessment)",
+      "code": "HUD-52833",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52833-fill-out-checklist-management-needs-assessment-ad90378c036747b41d0eddcabce42b302237063699426fbf.zip",
+      "zip": "form-hud-52833-fill-out-checklist-management-needs-assessment.zip"
+    },
+    "g3189": {
+      "name": "Form HUD-52847 Fill-Out Checklist (Capital Fund Financing Program (CFFP) - Monthly Debt Service)",
+      "code": "HUD-52847",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52847-fill-out-checklist-capital-fund-financing-program-cffp-monthly-debt-service-3447e627507c94866157cbac38beddb35fd19717e0cf7143.zip",
+      "zip": "form-hud-52847-fill-out-checklist-capital-fund-financing-program-cffp-monthly-debt-service.zip"
+    },
+    "g3190": {
+      "name": "Form HUD-52849 Fill-Out Checklist (Capital Fund Financing Program (CFFP) - Pooled Transaction: List of Participating PHAs)",
+      "code": "HUD-52849",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52849-fill-out-checklist-capital-fund-financing-program-cffp-pooled-transaction-list-of-participating-phas-ec76d3228c41fc924d7876304ee397a81232ec7faa31735f.zip",
+      "zip": "form-hud-52849-fill-out-checklist-capital-fund-financing-program-cffp-pooled-transaction-list-of-participating-phas.zip"
+    },
+    "g3191": {
+      "name": "Form HUD-52860 Fill-Out Checklist (HUD 52860 Inventory Removal Application)",
+      "code": "HUD-52860",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-52860-fill-out-checklist-hud-52860-inventory-removal-application-fed3331ab44f857eefc9d2a60c5c9a88246e939ea2559da7.zip",
+      "zip": "form-hud-52860-fill-out-checklist-hud-52860-inventory-removal-application.zip"
+    },
+    "g3192": {
+      "name": "Form HUD-53001 Fill-Out Checklist (Actual Modernization Cost Certificate Form)",
+      "code": "HUD-53001",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-hud-53001-fill-out-checklist-actual-modernization-cost-certificate-form-fa3aa8d5e6efbc972359eb5104fe1dab5a3e4f5d45241b58.zip",
+      "zip": "form-hud-53001-fill-out-checklist-actual-modernization-cost-certificate-form.zip"
     }
   }
 }
