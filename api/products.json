@@ -32935,6 +32935,51 @@
       "price_cents": 299,
       "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-cg-950a-fill-out-checklist-cg950a-pdf-3ffc8bb2b2d88526ac07af5392c281e8786af1cdb3996c7a.zip",
       "zip": "form-cg-950a-fill-out-checklist-cg950a-pdf.zip"
+    },
+    "g3816": {
+      "name": "Form CG-6200A Fill-Out Checklist (CG6200A.doc)",
+      "code": "CG-6200A",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-cg-6200a-fill-out-checklist-cg6200a-doc-3c379a832c4ee515f5b925f9b9a34bf60009f0cbc7c7be00.zip",
+      "zip": "form-cg-6200a-fill-out-checklist-cg6200a-doc.zip"
+    },
+    "g3817": {
+      "name": "Form CG-718A Fill-Out Checklist (Certificate of Discharge to Merchant Mariner)",
+      "code": "CG-718A",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-cg-718a-fill-out-checklist-certificate-of-discharge-to-merchant-mariner-939b64e853131b32ab46afcf9e73349d796c5e0fa5bcfb53.zip",
+      "zip": "form-cg-718a-fill-out-checklist-certificate-of-discharge-to-merchant-mariner.zip"
+    },
+    "g3818": {
+      "name": "Form CG-7202 Fill-Out Checklist (CG-7202)",
+      "code": "CG-7202",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-cg-7202-fill-out-checklist-cg-7202-0e06d1a7baca3ca0e023393edc3c7e6d8f463bc85f2c1974.zip",
+      "zip": "form-cg-7202-fill-out-checklist-cg-7202.zip"
+    },
+    "g3819": {
+      "name": "Form CG-7221 Fill-Out Checklist (CG-7221)",
+      "code": "CG-7221",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-cg-7221-fill-out-checklist-cg-7221-4781447029095044e17ec273778a35cad4fff1af165a6a74.zip",
+      "zip": "form-cg-7221-fill-out-checklist-cg-7221.zip"
+    },
+    "g3820": {
+      "name": "Form CG-7421F Fill-Out Checklist (CG-7421F)",
+      "code": "CG-7421F",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-cg-7421f-fill-out-checklist-cg-7421f-292e137f336d1b18c8db40d6cc86d70e3f46fae9ed782d4e.zip",
+      "zip": "form-cg-7421f-fill-out-checklist-cg-7421f.zip"
     }
   }
 }
