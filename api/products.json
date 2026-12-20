@@ -30163,6 +30163,24 @@
       "price_cents": 299,
       "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-cg-1050-fill-out-checklist-paid-parental-leave-ppl-request-for-civilian-employees-b58e0842dccce2cea2c343696c2cdd077e4a22abf4619a2a.zip",
       "zip": "form-cg-1050-fill-out-checklist-paid-parental-leave-ppl-request-for-civilian-employees.zip"
+    },
+    "g3508": {
+      "name": "Form CG-5571B Fill-Out Checklist (CG-5571B)",
+      "code": "CG-5571B",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-cg-5571b-fill-out-checklist-cg-5571b-1c22da3f4a90be8c68b81665df2f6affda4f6effdecb0855.zip",
+      "zip": "form-cg-5571b-fill-out-checklist-cg-5571b.zip"
+    },
+    "g3509": {
+      "name": "Form CG-5577 Fill-Out Checklist (CG-5577)",
+      "code": "CG-5577",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-cg-5577-fill-out-checklist-cg-5577-b0a0d140f88eac7064b48b2744f704ee11aecc70fb48a6e7.zip",
+      "zip": "form-cg-5577-fill-out-checklist-cg-5577.zip"
     }
   }
 }
