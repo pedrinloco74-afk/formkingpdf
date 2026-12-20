@@ -524,7 +524,7 @@ ul.included a { font-weight: 550; }
 .site-footer { background: var(--panel); border-top: 1px solid var(--line); margin-top: 1rem; }
 .foot-grid {
   max-width: 1200px; margin: 0 auto; padding: 2.4rem 1.25rem 0.5rem;
-  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 2rem;
 }
 .foot-brand { display: flex; align-items: center; gap: 0.55rem; color: var(--ink); font-weight: 800; font-size: 1.05rem; margin: 0 0 0.6rem; }
 .foot-col p { color: var(--muted); font-size: 0.93rem; max-width: 26rem; margin: 0; }
