@@ -32764,6 +32764,51 @@
       "price_cents": 299,
       "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-da-7306-fill-out-checklist-da-7306-af7586d66913cd451693f5ba810077bc16af792fce661fd4.zip",
       "zip": "form-da-7306-fill-out-checklist-da-7306.zip"
+    },
+    "g3797": {
+      "name": "Form CG-6010E Fill-Out Checklist (CG-6010E)",
+      "code": "CG-6010E",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-cg-6010e-fill-out-checklist-cg-6010e-2f5b3fb730fbfab1ca2d2b3ff748558d1f31742eae502f8e.zip",
+      "zip": "form-cg-6010e-fill-out-checklist-cg-6010e.zip"
+    },
+    "g3798": {
+      "name": "Form CG-6010F Fill-Out Checklist (CG-6010F)",
+      "code": "CG-6010F",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-cg-6010f-fill-out-checklist-cg-6010f-53c6c0206e4b0eb995340a81aeb659903edf8a766abf132b.zip",
+      "zip": "form-cg-6010f-fill-out-checklist-cg-6010f.zip"
+    },
+    "g3799": {
+      "name": "Form CG-6010G Fill-Out Checklist (CG-6010G)",
+      "code": "CG-6010G",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-cg-6010g-fill-out-checklist-cg-6010g-e382d7d9e348ee798cb85691de31ffe22fa4efc6e0119b7b.zip",
+      "zip": "form-cg-6010g-fill-out-checklist-cg-6010g.zip"
+    },
+    "g3800": {
+      "name": "Form CG-6010H Fill-Out Checklist (CG-6010H)",
+      "code": "CG-6010H",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-cg-6010h-fill-out-checklist-cg-6010h-ef45226e3f6ee22c097130714d9dc46024a91a0ab3fb567b.zip",
+      "zip": "form-cg-6010h-fill-out-checklist-cg-6010h.zip"
+    },
+    "g3801": {
+      "name": "Form CG-6010J Fill-Out Checklist (CG-6010J)",
+      "code": "CG-6010J",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-cg-6010j-fill-out-checklist-cg-6010j-a76a0291ec35287e9b26507c8ecb486a1890551b122117d6.zip",
+      "zip": "form-cg-6010j-fill-out-checklist-cg-6010j.zip"
     }
   }
 }
