@@ -62,12 +62,15 @@ function contentDisposition(filename) {
 
 // --- B2 signed fetch -------------------------------------------------------
 // Object key = the pathname already stored in products.json, i.e.
-// everything from "downloads/" onward, minus any query string. Works for
+// everything from the LAST "downloads/" onward, minus any query string.
+// (lastIndexOf: B2 S3 URLs contain "downloads" inside the bucket name
+// "form-king-downloads" — the first match would double the segment and
+// 404 every B2-era product; fixed 2026-12-19.) Works for
 // the current Blob URLs and for B2 S3 URLs written by the B2 uploader
 // switch, so no products.json rewrite is needed for this patch.
 function objectKeyFromUrl(url) {
   const clean = String(url || '').split('?')[0];
-  const i = clean.indexOf('downloads/');
+  const i = clean.lastIndexOf('downloads/');
   return i === -1 ? null : clean.slice(i);
 }
 
