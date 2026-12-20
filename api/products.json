@@ -24772,6 +24772,24 @@
       "price_cents": 299,
       "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-form-b417c-fill-out-checklist-form-form-b417c-ec0a8ebf60d9c2db752a0ea26a5912665cb449cc4829ca24.zip",
       "zip": "form-form-b417c-fill-out-checklist-form-form-b417c.zip"
+    },
+    "g2909": {
+      "name": "Form B-200 Fill-Out Checklist (B-200)",
+      "code": "B-200",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-b-200-fill-out-checklist-b-200-65c12dcc5ded60387ee2aec71abd25b58c2093069ce572fd.zip",
+      "zip": "form-b-200-fill-out-checklist-b-200.zip"
+    },
+    "g2910": {
+      "name": "California Statutory Power of Attorney Fill-Out Checklist (Probate Code 4401 \u2014 Powers, Execution & the Notary Step)",
+      "code": "CA Statutory POA",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 1499,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-ca-statutory-poa-fill-out-checklist-california-statutory-power-of-attorney-ecdd6ed08cd0a9f031efd68f56d991585460b1a23f8d6628.zip",
+      "zip": "form-ca-statutory-poa-fill-out-checklist-california-statutory-power-of-attorney.zip"
     }
   }
 }
