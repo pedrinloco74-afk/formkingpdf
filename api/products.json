@@ -28552,6 +28552,24 @@
       "price_cents": 299,
       "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-eoir-44-fill-out-checklist-form-eoir-44-immigration-practitioner-organization-complaint-form-3ac64f8ab7f519e70a978fad9abc380427a20c4bbe4425f1.zip",
       "zip": "form-eoir-44-fill-out-checklist-form-eoir-44-immigration-practitioner-organization-complaint-form.zip"
+    },
+    "g3329": {
+      "name": "Form DD-2602 Fill-Out Checklist (DD 2602 (DD form, CC capture))",
+      "code": "DD-2602",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-dd-2602-fill-out-checklist-dd-2602-dd-form-cc-capture-dd35fe8523b18dd2b561d8711df5cf35a86d90b498fe7144.zip",
+      "zip": "form-dd-2602-fill-out-checklist-dd-2602-dd-form-cc-capture.zip"
+    },
+    "g3330": {
+      "name": "Form HA-520 Fill-Out Checklist (Request for Review of Hearing Decision-Order)",
+      "code": "HA-520",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 299,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-ha-520-fill-out-checklist-request-for-review-of-hearing-decision-order-68e2903add8be60a977fe05081cd085e5a687793c5d07f5e.zip",
+      "zip": "form-ha-520-fill-out-checklist-request-for-review-of-hearing-decision-order.zip"
     }
   }
 }
