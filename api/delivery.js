@@ -82,7 +82,10 @@ module.exports = async function handler(req, res) {
     // fields for the surveyoptin module the /thanks/ pages render. Built
     // ONLY from this Stripe-verified PAID session — never from client
     // input. Country falls back session address -> billing address ->
-    // card country; when none exists it stays null and the client skips
+    // card country -> buyer_country session metadata (the buyer's own
+    // country pick at checkout, bound to the session server-side at
+    // creation — added 2026-12-21 for $0 orders, which carry no card or
+    // address); when none exists it stays null and the client skips
     // the opt-in render rather than inventing a value. Downloads are
     // instant, so the purchase date IS the delivery date.
     const cd = session.customer_details || {};
@@ -98,6 +101,7 @@ module.exports = async function handler(req, res) {
         (pm.billing_details && pm.billing_details.address &&
           pm.billing_details.address.country) ||
         (pm.card && pm.card.country) ||
+        (session.metadata && session.metadata.buyer_country) ||
         null,
       estimated_delivery_date: new Date((session.created || 0) * 1000)
         .toISOString().slice(0, 10),

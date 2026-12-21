@@ -163,6 +163,9 @@ document.querySelectorAll('[data-gallery]').forEach(function (g) {
   <p class="cart-empty" data-cart-empty>Your cart is empty — add a package or a form and it will show up here.</p>
   <div class="cart-foot" data-cart-foot hidden>
     <p class="cart-total-row"><span>Total</span><strong data-cart-total>$0.00</strong></p>
+    <label class="cart-country">Country
+      <select data-cart-country aria-label="Country"></select>
+    </label>
     <button type="button" class="buy buy-here cart-checkout" data-cart-checkout>Checkout</button>
     <p class="cart-msg" data-cart-msg role="status"></p>
     <p class="cart-note">Secure checkout by Stripe. Your downloads appear on the

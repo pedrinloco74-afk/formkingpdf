@@ -659,6 +659,12 @@ body.cart-open { overflow: hidden; }
 }
 .cart-total-row strong { font-size: 1.3rem; color: var(--ink); }
 .cart-checkout { width: 100%; text-align: center; margin-top: 0; }
+.cart-country { display: block; font-size: 0.9rem; font-weight: 600; color: var(--ink); margin: 0 0 0.8rem; }
+.cart-country select {
+  display: block; width: 100%; margin-top: 0.35rem; padding: 0.55rem 0.6rem;
+  border: 1px solid #ccd4df; border-radius: 8px; background: #fff;
+  font-size: 0.95rem; font-weight: 400; color: var(--ink);
+}
 .cart-checkout:disabled { opacity: .6; cursor: wait; }
 .cart-msg { color: #b3261e; font-size: 0.9rem; min-height: 1.2em; margin: 0.6rem 0 0; }
 .cart-note { color: var(--muted); font-size: 0.82rem; margin: 0.5rem 0 0; }

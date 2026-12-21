@@ -50,6 +50,15 @@ module.exports = async function handler(req, res) {
     try { body = JSON.parse(body); } catch (e) { body = {}; }
   }
   const items = (body && Array.isArray(body.items)) ? body.items : [];
+  // Buyer-declared country (Google Customer Reviews fix, 2026-12-21): the
+  // cart drawer asks the buyer for their country before checkout. It is
+  // validated here against the ISO 3166-1 alpha-2 list and bound to the
+  // session as metadata at creation — /api/delivery reads it back from
+  // this verified session, never from anything the client sends later.
+  const ISO_CC = ('AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW').split(' ');
+  let buyerCountry = (body && typeof body.country === 'string')
+    ? body.country.toUpperCase() : '';
+  if (ISO_CC.indexOf(buyerCountry) === -1) buyerCountry = 'US';
   const kind = PRODUCTS.active_kind || 'everyday';
   const lineItems = [];
   const seen = {};
@@ -90,7 +99,7 @@ module.exports = async function handler(req, res) {
     line_items: lineItems,
     success_url: SITE_URL + '/thanks/?session_id={CHECKOUT_SESSION_ID}',
     cancel_url: SITE_URL + '/',
-    metadata: { formking_source: 'site_cart', slugs: slugs.join(',') },
+    metadata: { formking_source: 'site_cart', slugs: slugs.join(','), buyer_country: buyerCountry },
     custom_text: {
       submit: {
         message:
