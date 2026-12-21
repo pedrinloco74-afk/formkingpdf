@@ -246,6 +246,30 @@
             p.appendChild(a);
             listEl.appendChild(p);
           });
+          /* Google Customer Reviews opt-in (enrolled 2026-12-21): render
+             ONLY here — after /api/delivery has verified the PAID session
+             with Stripe — and ONLY with the order fields that verified
+             response carries (server-side values, never URL parameters).
+             platform.js loads on demand, so no other page, and no
+             unverified visit, ever loads or renders it. */
+          if (data.order && data.order.email && data.order.delivery_country) {
+            window.renderOptIn = function () {
+              window.gapi.load('surveyoptin', function () {
+                window.gapi.surveyoptin.render({
+                  'merchant_id': 5938370960,
+                  'order_id': data.order.order_id,
+                  'email': data.order.email,
+                  'delivery_country': data.order.delivery_country,
+                  'estimated_delivery_date': data.order.estimated_delivery_date
+                });
+              });
+            };
+            var gcrScript = document.createElement('script');
+            gcrScript.src = 'https://apis.google.com/js/platform.js?onload=renderOptIn';
+            gcrScript.async = true;
+            gcrScript.defer = true;
+            document.head.appendChild(gcrScript);
+          }
         })
         .catch(function () {
           statusEl.textContent = 'We could not verify this payment yet. If your payment ' +

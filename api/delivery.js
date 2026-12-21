@@ -37,7 +37,7 @@ module.exports = async function handler(req, res) {
   try {
     const r = await fetch(
       'https://api.stripe.com/v1/checkout/sessions/' + encodeURIComponent(sid) +
-        '?expand[]=line_items',
+        '?expand[]=line_items&expand[]=payment_intent.payment_method',
       { headers: { Authorization: 'Bearer ' + key } }
     );
     const session = await r.json();
@@ -78,8 +78,32 @@ module.exports = async function handler(req, res) {
       res.status(402).json({ error: 'No downloads found for this payment.' });
       return;
     }
+    // Google Customer Reviews opt-in (enrolled 2026-12-21): verified order
+    // fields for the surveyoptin module the /thanks/ pages render. Built
+    // ONLY from this Stripe-verified PAID session — never from client
+    // input. Country falls back session address -> billing address ->
+    // card country; when none exists it stays null and the client skips
+    // the opt-in render rather than inventing a value. Downloads are
+    // instant, so the purchase date IS the delivery date.
+    const cd = session.customer_details || {};
+    const pi = (session.payment_intent && typeof session.payment_intent === 'object')
+      ? session.payment_intent : {};
+    const pm = (pi.payment_method && typeof pi.payment_method === 'object')
+      ? pi.payment_method : {};
+    const order = {
+      order_id: session.id,
+      email: cd.email || session.customer_email || null,
+      delivery_country:
+        (cd.address && cd.address.country) ||
+        (pm.billing_details && pm.billing_details.address &&
+          pm.billing_details.address.country) ||
+        (pm.card && pm.card.country) ||
+        null,
+      estimated_delivery_date: new Date((session.created || 0) * 1000)
+        .toISOString().slice(0, 10),
+    };
     res.setHeader('Cache-Control', 'no-store');
-    res.status(200).json({ downloads: downloads });
+    res.status(200).json({ downloads: downloads, order: order });
   } catch (e) {
     res.status(502).json({ error: 'Verification failed — please try again.' });
   }
