@@ -265,6 +265,8 @@
             return;
           }
           statusEl.textContent = 'Payment confirmed — your file is ready:';
+          var reviewEl = deliveryEl.querySelector('[data-review-note]');
+          if (reviewEl) reviewEl.hidden = false;
           downloads.forEach(function (d) {
             var p = document.createElement('p');
             var a = document.createElement('a');

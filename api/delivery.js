@@ -13,6 +13,28 @@
 // so the buyer's saved file carries the product title. The high-entropy
 // Blob URLs appear nowhere client-side at all — not in any page, sitemap,
 // client script, or API response.
+//
+// Post-purchase block (added 2026-12-21, Cesar's order): once a session is
+// verified PAID here, two buyer-record jobs run best-effort (they can never
+// break or delay-fail the delivery response):
+//   1. STRIPE RECEIPT — the account's "Successful payments" email toggle is
+//      a Dashboard-only setting the API cannot read or set. API-side
+//      equivalent: put the buyer's email on the PaymentIntent as
+//      receipt_email (Stripe emails a receipt on success in live mode when
+//      receipt_email is set, even with the toggle off). Only for orders
+//      with an amount actually charged and no receipt_email yet.
+//   2. THANK-YOU EMAIL — composes the Form King thank-you email (download
+//      links + refunds-policy line + the honest Google-survey note) and
+//      sends it via the configured sender (FK_MAIL_API_URL /
+//      FK_MAIL_API_KEY / FK_MAIL_FROM). Exactly ONE per order, ever: the
+//      Stripe session metadata field thankyou_status is checked before
+//      composing and written after a successful send (sent:<ts>:<id>) or
+//      after the composed email is durably queued (queued:<ts>). When no
+//      sender is configured, the composed email is stored in the private
+//      B2 bucket under email-outbox/<session_id>.json as the durable
+//      record, ready to send the moment a sender exists.
+
+const crypto = require('crypto');
 
 const PRODUCTS = require('./products.json');
 
@@ -22,6 +44,357 @@ Object.keys(PRODUCTS.products).forEach(function (slug) {
   if (rec.sale_price_id) PRICE_TO_SLUG[rec.sale_price_id] = slug;
   if (rec.everyday_price_id) PRICE_TO_SLUG[rec.everyday_price_id] = slug;
 });
+
+const SITE_URL = 'https://formkingpdf.com';
+
+function formEncode(obj, prefix, out) {
+  out = out || [];
+  Object.keys(obj).forEach(function (k) {
+    const key = prefix ? prefix + '[' + k + ']' : k;
+    const v = obj[k];
+    if (v === undefined || v === null) return;
+    if (typeof v === 'object') formEncode(v, key, out);
+    else out.push(encodeURIComponent(key) + '=' + encodeURIComponent(v));
+  });
+  return out;
+}
+
+async function stripePost(key, path, params) {
+  const r = await fetch('https://api.stripe.com/v1' + path, {
+    method: 'POST',
+    headers: {
+      Authorization: 'Bearer ' + key,
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    body: formEncode(params).join('&'),
+  });
+  const data = await r.json().catch(function () { return {}; });
+  if (!r.ok) {
+    throw new Error(
+      'Stripe POST ' + path + ' -> ' + r.status + ' ' +
+        ((data.error && data.error.message) || '')
+    );
+  }
+  return data;
+}
+
+// --- B2 (S3) signed PUT — same SigV4 pattern as api/download.js's GET. ---
+const B2 = {
+  endpoint: (process.env.FK_S3_ENDPOINT || '').replace(/\/+$/, ''),
+  bucket: process.env.FK_S3_BUCKET || '',
+  access: process.env.FK_S3_ACCESS_KEY || '',
+  secret: process.env.FK_S3_SECRET_KEY || '',
+  region: process.env.FK_S3_REGION || 'us-east-005',
+};
+const B2_ENABLED = Boolean(B2.endpoint && B2.bucket && B2.access && B2.secret);
+
+function hmac(key, msg) {
+  return crypto.createHmac('sha256', key).update(msg, 'utf8').digest();
+}
+function sha256Hex(data) {
+  return crypto.createHash('sha256').update(data).digest('hex');
+}
+
+async function putB2Signed(objectKey, bodyText, contentType) {
+  const host = new URL(B2.endpoint).host;
+  const path =
+    '/' + B2.bucket + '/' +
+    objectKey.split('/').map(encodeURIComponent).join('/');
+  const url = B2.endpoint + path;
+  const now = new Date();
+  const amzdate = now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const datestamp = amzdate.slice(0, 8);
+  const payloadHash = sha256Hex(bodyText);
+  const headers = {
+    'content-type': contentType,
+    host: host,
+    'x-amz-content-sha256': payloadHash,
+    'x-amz-date': amzdate,
+  };
+  const signedNames = Object.keys(headers).sort();
+  const canonHeaders = signedNames
+    .map(function (k) { return k + ':' + String(headers[k]).trim() + '\n'; })
+    .join('');
+  const canon = [
+    'PUT', path, '', canonHeaders, signedNames.join(';'), payloadHash,
+  ].join('\n');
+  const scope = datestamp + '/' + B2.region + '/s3/aws4_request';
+  const stringToSign = [
+    'AWS4-HMAC-SHA256', amzdate, scope, sha256Hex(canon),
+  ].join('\n');
+  let k = hmac('AWS4' + B2.secret, datestamp);
+  k = hmac(k, B2.region);
+  k = hmac(k, 's3');
+  k = hmac(k, 'aws4_request');
+  const signature = crypto
+    .createHmac('sha256', k)
+    .update(stringToSign, 'utf8')
+    .digest('hex');
+  headers['Authorization'] =
+    'AWS4-HMAC-SHA256 Credential=' + B2.access + '/' + scope +
+    ', SignedHeaders=' + signedNames.join(';') +
+    ', Signature=' + signature;
+  return fetch(url, { method: 'PUT', headers: headers, body: bodyText });
+}
+
+// SigV4-signed GET of one object (idempotency re-check on the outbox).
+// Returns the fetch Response, or null when B2 is not configured.
+async function getB2Signed(objectKey) {
+  if (!B2_ENABLED) return null;
+  const host = new URL(B2.endpoint).host;
+  const path =
+    '/' + B2.bucket + '/' +
+    objectKey.split('/').map(encodeURIComponent).join('/');
+  const url = B2.endpoint + path;
+  const now = new Date();
+  const amzdate = now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const datestamp = amzdate.slice(0, 8);
+  const payloadHash = sha256Hex('');
+  const headers = {
+    host: host,
+    'x-amz-content-sha256': payloadHash,
+    'x-amz-date': amzdate,
+  };
+  const signedNames = Object.keys(headers).sort();
+  const canonHeaders = signedNames
+    .map(function (k) { return k + ':' + String(headers[k]).trim() + '\n'; })
+    .join('');
+  const canon = [
+    'GET', path, '', canonHeaders, signedNames.join(';'), payloadHash,
+  ].join('\n');
+  const scope = datestamp + '/' + B2.region + '/s3/aws4_request';
+  const stringToSign = [
+    'AWS4-HMAC-SHA256', amzdate, scope, sha256Hex(canon),
+  ].join('\n');
+  let k = hmac('AWS4' + B2.secret, datestamp);
+  k = hmac(k, B2.region);
+  k = hmac(k, 's3');
+  k = hmac(k, 'aws4_request');
+  const signature = crypto
+    .createHmac('sha256', k)
+    .update(stringToSign, 'utf8')
+    .digest('hex');
+  headers['Authorization'] =
+    'AWS4-HMAC-SHA256 Credential=' + B2.access + '/' + scope +
+    ', SignedHeaders=' + signedNames.join(';') +
+    ', Signature=' + signature;
+  return fetch(url, { headers: headers });
+}
+
+// --- Thank-you email -------------------------------------------------------
+function escHtml(s) {
+  return String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function composeThankYou(session, downloads) {
+  const links = downloads.map(function (d) {
+    return { name: d.name, url: SITE_URL + d.url };
+  });
+  let subject;
+  if (links.length === 1) {
+    let n = links[0].name || 'your form';
+    if (n.length > 57) n = n.slice(0, 57).trim() + '…';
+    subject = 'Your Form King download is ready — ' + n;
+  } else {
+    subject = 'Your Form King downloads are ready (' + links.length + ' files)';
+  }
+  const textLines = [
+    'Thank you for your order — truly.',
+    '',
+    'You just bought from a small shop, and we don\u2019t take that lightly. ' +
+      'Your download is ready at the link below. It stays live, so you can ' +
+      'come back to your file any time:',
+    '',
+  ];
+  links.forEach(function (l) {
+    textLines.push(l.name);
+    textLines.push(l.url);
+    textLines.push('');
+  });
+  textLines.push(
+    'One small, honest ask: if you accepted Google\u2019s survey prompt on ' +
+      'the confirmation page, Google will email you a one-minute survey ' +
+      'about this purchase in the next few days. If it lands in your inbox, ' +
+      'we\u2019d be grateful for your honest feedback — it genuinely helps a ' +
+      'small shop like ours.',
+    '',
+    'And if anything about your file isn\u2019t right — defective or ' +
+      'corrupted, the wrong product, pages missing — tell us and we\u2019ll ' +
+      'make it right. Downloads are final sale, but a defective, wrong, or ' +
+      'incomplete file is always fixed or refunded. The full policy: ' +
+      SITE_URL + '/legal/refunds/',
+    '',
+    'Thanks again for trusting us with this one.',
+    '',
+    '— King',
+    'Form King · formkingpdf.com'
+  );
+  const text = textLines.join('\n');
+  const htmlLinks = links
+    .map(function (l) {
+      return (
+        '<p style="margin:0 0 14px"><strong>' + escHtml(l.name) + '</strong><br>' +
+        '<a href="' + escHtml(l.url) + '" style="color:#8a6d00">' +
+        'Download your file</a></p>'
+      );
+    })
+    .join('\n');
+  const html =
+    '<div style="font-family:Georgia,serif;max-width:560px;margin:0 auto;' +
+    'color:#1c1a15;line-height:1.55">' +
+    '<h1 style="font-size:22px;margin:0 0 12px">Thank you for your order — truly.</h1>' +
+    '<p>You just bought from a small shop, and we don\u2019t take that ' +
+    'lightly. Your download is ready at the link below. It stays live, so ' +
+    'you can come back to your file any time:</p>' +
+    htmlLinks +
+    '<p>One small, honest ask: if you accepted Google\u2019s survey prompt ' +
+    'on the confirmation page, Google will email you a one-minute survey ' +
+    'about this purchase in the next few days. If it lands in your inbox, ' +
+    'we\u2019d be grateful for your honest feedback — it genuinely helps a ' +
+    'small shop like ours.</p>' +
+    '<p>And if anything about your file isn\u2019t right — defective or ' +
+    'corrupted, the wrong product, pages missing — tell us and we\u2019ll ' +
+    'make it right. Downloads are final sale, but a defective, wrong, or ' +
+    'incomplete file is always fixed or refunded. The full policy: ' +
+    '<a href="' + SITE_URL + '/legal/refunds/" style="color:#8a6d00">' +
+    'formkingpdf.com/legal/refunds</a>.</p>' +
+    '<p>Thanks again for trusting us with this one.</p>' +
+    '<p style="margin-top:20px">— King<br>Form King · formkingpdf.com</p>' +
+    '</div>';
+  return { subject: subject, text: text, html: html };
+}
+
+const MAIL = {
+  url: process.env.FK_MAIL_API_URL || '',
+  key: process.env.FK_MAIL_API_KEY || '',
+  from: process.env.FK_MAIL_FROM || '',
+};
+const MAIL_ENABLED = Boolean(MAIL.url && MAIL.key && MAIL.from);
+
+async function sendThankYou(to, msg) {
+  const r = await fetch(MAIL.url, {
+    method: 'POST',
+    headers: {
+      Authorization: 'Bearer ' + MAIL.key,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from: MAIL.from,
+      to: to,
+      subject: msg.subject,
+      text: msg.text,
+      html: msg.html,
+    }),
+  });
+  const data = await r.json().catch(function () { return {}; });
+  if (!r.ok) throw new Error('mail send -> ' + r.status);
+  return data.id || data.message_id || 'ok';
+}
+
+// Best-effort post-purchase jobs. NEVER throws: the delivery response has
+// already been earned by the verified payment and must not depend on these.
+async function postPurchase(key, session, downloads, order) {
+  try {
+    // 1) Stripe receipt_email (Layer 1 API-side equivalent).
+    try {
+      const pi =
+        session.payment_intent && typeof session.payment_intent === 'object'
+          ? session.payment_intent
+          : null;
+      if (
+        pi && pi.id && order.email &&
+        (session.amount_total || 0) > 0 &&
+        !pi.receipt_email
+      ) {
+        await stripePost(key, '/payment_intents/' + pi.id, {
+          receipt_email: order.email,
+        });
+        console.log('[delivery] receipt_email set on ' + pi.id);
+      }
+    } catch (e) {
+      console.error('[delivery] receipt_email set failed: ' + e.message);
+    }
+
+    // 2) Thank-you email (Layer 2) — exactly once per order, ever.
+    const meta = session.metadata || {};
+    if (!order.email || meta.thankyou_status) return;
+    const msg = composeThankYou(session, downloads);
+    const record = {
+      order_id: session.id,
+      to: order.email,
+      subject: msg.subject,
+      text: msg.text,
+      html: msg.html,
+      products: downloads.map(function (d) { return d.slug; }),
+    };
+    let marker = null;
+    if (MAIL_ENABLED) {
+      // Second idempotency layer: if a previous call already sent (its
+      // outbox record says so) but the Stripe marker write failed, do not
+      // send again — just retry the marker.
+      let alreadySent = null;
+      try {
+        const prev = await getB2Signed('email-outbox/' + session.id + '.json');
+        if (prev && prev.ok) {
+          const prevRec = await prev.json().catch(function () { return null; });
+          if (prevRec && prevRec.status === 'sent') {
+            alreadySent = prevRec.provider_id || 'ok';
+          }
+        }
+      } catch (e) { /* best-effort */ }
+      if (alreadySent) {
+        marker =
+          'sent:' + Math.floor(Date.now() / 1000) + ':' + alreadySent;
+        record.status = 'sent';
+        record.provider_id = alreadySent;
+      } else {
+        try {
+          const providerId = await sendThankYou(order.email, msg);
+          marker = 'sent:' + Math.floor(Date.now() / 1000) + ':' + providerId;
+          record.status = 'sent';
+          record.provider_id = providerId;
+        } catch (e) {
+          console.error('[delivery] thank-you send failed: ' + e.message);
+          record.status = 'send_failed';
+        }
+      }
+    } else {
+      record.status = 'queued_no_sender';
+    }
+    if (B2_ENABLED) {
+      try {
+        const bodyText = JSON.stringify(record, null, 2);
+        const pr = await putB2Signed(
+          'email-outbox/' + session.id + '.json',
+          bodyText,
+          'application/json'
+        );
+        if (!pr.ok) throw new Error('outbox PUT -> ' + pr.status);
+        if (!marker && record.status === 'queued_no_sender') {
+          marker = 'queued:' + Math.floor(Date.now() / 1000);
+        }
+      } catch (e) {
+        console.error('[delivery] outbox write failed: ' + e.message);
+      }
+    }
+    if (marker) {
+      try {
+        await stripePost(key, '/checkout/sessions/' + session.id, {
+          metadata: { thankyou_status: marker },
+        });
+        console.log('[delivery] thankyou_status=' + marker + ' for ' + session.id);
+      } catch (e) {
+        console.error('[delivery] thankyou marker write failed: ' + e.message);
+      }
+    }
+  } catch (e) {
+    console.error('[delivery] postPurchase failed: ' + e.message);
+  }
+}
 
 module.exports = async function handler(req, res) {
   const key = process.env.STRIPE_SECRET_KEY;
@@ -106,6 +479,10 @@ module.exports = async function handler(req, res) {
       estimated_delivery_date: new Date((session.created || 0) * 1000)
         .toISOString().slice(0, 10),
     };
+    // Post-purchase receipt + thank-you email (2026-12-21). Best-effort by
+    // design: postPurchase swallows its own errors, so a mail or receipt
+    // hiccup can never hold a paid buyer's downloads hostage.
+    await postPurchase(key, session, downloads, order);
     res.setHeader('Cache-Control', 'no-store');
     res.status(200).json({ downloads: downloads, order: order });
   } catch (e) {
