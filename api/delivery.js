@@ -15,15 +15,9 @@
 // client script, or API response.
 //
 // Post-purchase block (added 2026-12-21, Cesar's order): once a session is
-// verified PAID here, two buyer-record jobs run best-effort (they can never
-// break or delay-fail the delivery response):
-//   1. STRIPE RECEIPT — the account's "Successful payments" email toggle is
-//      a Dashboard-only setting the API cannot read or set. API-side
-//      equivalent: put the buyer's email on the PaymentIntent as
-//      receipt_email (Stripe emails a receipt on success in live mode when
-//      receipt_email is set, even with the toggle off). Only for orders
-//      with an amount actually charged and no receipt_email yet.
-//   2. THANK-YOU EMAIL — composes the Form King thank-you email (download
+// verified PAID here, the Form King thank-you email job runs best-effort
+// (it can never break or delay-fail the delivery response):
+//   THANK-YOU EMAIL — composes the Form King thank-you email (download
 //      links + refunds-policy line + the honest Google-survey note) and
 //      sends it via the configured sender (FK_MAIL_API_URL /
 //      FK_MAIL_API_KEY / FK_MAIL_FROM). Exactly ONE per order, ever: the
@@ -299,27 +293,10 @@ async function sendThankYou(to, msg) {
 // already been earned by the verified payment and must not depend on these.
 async function postPurchase(key, session, downloads, order) {
   try {
-    // 1) Stripe receipt_email (Layer 1 API-side equivalent).
-    try {
-      const pi =
-        session.payment_intent && typeof session.payment_intent === 'object'
-          ? session.payment_intent
-          : null;
-      if (
-        pi && pi.id && order.email &&
-        (session.amount_total || 0) > 0 &&
-        !pi.receipt_email
-      ) {
-        await stripePost(key, '/payment_intents/' + pi.id, {
-          receipt_email: order.email,
-        });
-        console.log('[delivery] receipt_email set on ' + pi.id);
-      }
-    } catch (e) {
-      console.error('[delivery] receipt_email set failed: ' + e.message);
-    }
-
-    // 2) Thank-you email (Layer 2) — exactly once per order, ever.
+    // Thank-you email — exactly once per order, ever. (Cesar
+    // 2026-12-21 11:03 PT: buyers get ONLY this email — no Stripe
+    // receipt. The receipt_email hook that used to run here was
+    // removed the same day; do not re-add it.)
     const meta = session.metadata || {};
     if (!order.email || meta.thankyou_status) return;
     const msg = composeThankYou(session, downloads);
@@ -479,8 +456,8 @@ module.exports = async function handler(req, res) {
       estimated_delivery_date: new Date((session.created || 0) * 1000)
         .toISOString().slice(0, 10),
     };
-    // Post-purchase receipt + thank-you email (2026-12-21). Best-effort by
-    // design: postPurchase swallows its own errors, so a mail or receipt
+    // Post-purchase thank-you email (2026-12-21). Best-effort by
+    // design: postPurchase swallows its own errors, so a mail
     // hiccup can never hold a paid buyer's downloads hostage.
     await postPurchase(key, session, downloads, order);
     res.setHeader('Cache-Control', 'no-store');

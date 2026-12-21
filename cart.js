@@ -242,7 +242,7 @@
     var statusEl = deliveryEl.querySelector('[data-delivery-status]');
     if (!sid) {
       statusEl.textContent = 'No checkout session was found in this link. If you just paid, ' +
-        'reply to your Stripe receipt email and we will send your files right away.';
+        'reply to your Form King order email and we will send your files right away.';
     } else {
       if (!onlySlug) {
         try { localStorage.removeItem(KEY); } catch (e) {}
@@ -259,9 +259,9 @@
           if (!downloads.length) {
             statusEl.textContent = onlySlug
               ? 'This payment does not cover this item. If you bought it, reply to your ' +
-                'Stripe receipt email and we will send your file right away.'
+                'Form King order email and we will send your file right away.'
               : 'We could not verify this payment yet. If your payment ' +
-                'cleared, reply to your Stripe receipt email and we will send your files right away.';
+                'cleared, reply to your Form King order email and we will send your files right away.';
             return;
           }
           statusEl.textContent = 'Payment confirmed — your file is ready:';
@@ -304,7 +304,7 @@
         })
         .catch(function () {
           statusEl.textContent = 'We could not verify this payment yet. If your payment ' +
-            'cleared, reply to your Stripe receipt email and we will send your files right away.';
+            'cleared, reply to your Form King order email and we will send your files right away.';
         });
     }
   }
