@@ -428,6 +428,32 @@ module.exports = async function handler(req, res) {
       res.status(402).json({ error: 'No downloads found for this payment.' });
       return;
     }
+    // Merchant Center conversion tracking (2026-12-22): per-item prices
+    // for the purchase event the /thanks/ pages fire from this verified
+    // response. Resolution: the session's own line items first (actual
+    // amounts paid -- price-id map, then product-name match for ad-hoc
+    // price_data checkouts), catalog list price last; unresolved items
+    // simply carry no price -- never an invented one.
+    const priceBySlug = {};
+    const priceByName = {};
+    for (const li of items) {
+      if (typeof li.amount_total !== 'number') continue;
+      const unit = Math.round(li.amount_total / (li.quantity || 1)) / 100;
+      const s = li.price && PRICE_TO_SLUG[li.price.id];
+      if (s && priceBySlug[s] === undefined) priceBySlug[s] = unit;
+      if (li.description && priceByName[li.description] === undefined) {
+        priceByName[li.description] = unit;
+      }
+    }
+    function priceForSlug(slug) {
+      if (priceBySlug[slug] !== undefined) return priceBySlug[slug];
+      const rec = PRODUCTS.products[slug];
+      if (rec) {
+        if (priceByName[rec.name] !== undefined) return priceByName[rec.name];
+        if (typeof rec.price_cents === 'number') return rec.price_cents / 100;
+      }
+      return null;
+    }
     // Google Customer Reviews opt-in (enrolled 2026-12-21): verified order
     // fields for the surveyoptin module the /thanks/ pages render. Built
     // ONLY from this Stripe-verified PAID session — never from client
@@ -455,6 +481,18 @@ module.exports = async function handler(req, res) {
         null,
       estimated_delivery_date: new Date((session.created || 0) * 1000)
         .toISOString().slice(0, 10),
+      // Merchant Center conversion tracking (2026-12-22): the same
+      // Stripe-verified PAID session, extended with the amounts the
+      // /thanks/ pages need for the gtag purchase event. Built ONLY
+      // here, from the verified session -- never from client input.
+      amount_total: (session.amount_total || 0) / 100,
+      currency: (session.currency || 'usd').toUpperCase(),
+      items: downloads.map(function (d) {
+        const item = { item_id: d.slug, item_name: d.name, quantity: 1 };
+        const price = priceForSlug(d.slug);
+        if (price !== null) item.price = price;
+        return item;
+      }),
     };
     // Post-purchase thank-you email (2026-12-21). Best-effort by
     // design: postPurchase swallows its own errors, so a mail

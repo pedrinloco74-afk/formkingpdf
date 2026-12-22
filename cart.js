@@ -301,6 +301,32 @@
             gcrScript.defer = true;
             document.head.appendChild(gcrScript);
           }
+          /* Merchant Center conversion tracking (2026-12-22): fire the
+             gtag purchase event ONLY here -- after /api/delivery has
+             verified the PAID session with Stripe -- using ONLY the
+             verified order fields in this response (never URL params).
+             Once per session: sessionStorage guard; Google also dedupes
+             by transaction_id. */
+          if (data.order && data.order.order_id &&
+              typeof data.order.amount_total === 'number' &&
+              typeof window.gtag === 'function') {
+            var fkKey = 'fk_purchase_fired:' + data.order.order_id;
+            var fkFired = false;
+            try { fkFired = sessionStorage.getItem(fkKey) === '1'; } catch (e) {}
+            if (!fkFired) {
+              window.gtag('event', 'purchase', {
+                transaction_id: data.order.order_id,
+                value: data.order.amount_total,
+                currency: data.order.currency || 'USD',
+                items: (data.order.items || []).map(function (it) {
+                  var o = { item_id: it.item_id, item_name: it.item_name, quantity: 1 };
+                  if (typeof it.price === 'number') o.price = it.price;
+                  return o;
+                })
+              });
+              try { sessionStorage.setItem(fkKey, '1'); } catch (e) {}
+            }
+          }
         })
         .catch(function () {
           statusEl.textContent = 'We could not verify this payment yet. If your payment ' +
