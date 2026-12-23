@@ -18,7 +18,7 @@
 // verified PAID here, the Form King thank-you email job runs best-effort
 // (it can never break or delay-fail the delivery response):
 //   THANK-YOU EMAIL — composes the Form King thank-you email (download
-//      links + refunds-policy line + the honest Google-survey note) and
+//      links + refunds-policy line + the honest review ask) and
 //      sends it via the configured sender (FK_MAIL_API_URL /
 //      FK_MAIL_API_KEY / FK_MAIL_FROM). Exactly ONE per order, ever: the
 //      Stripe session metadata field thankyou_status is checked before
@@ -199,9 +199,8 @@ function composeThankYou(session, downloads) {
   const textLines = [
     'Thank you for your order — truly.',
     '',
-    'You just bought from a small shop, and we don\u2019t take that lightly. ' +
-      'Your download is ready at the link below. It stays live, so you can ' +
-      'come back to your file any time:',
+    'Your download is ready \u2014 and this email is your way back to ' +
+      'it any time:',
     '',
   ];
   links.forEach(function (l) {
@@ -210,11 +209,8 @@ function composeThankYou(session, downloads) {
     textLines.push('');
   });
   textLines.push(
-    'One small, honest ask: if you accepted Google\u2019s survey prompt on ' +
-      'the confirmation page, Google will email you a one-minute survey ' +
-      'about this purchase in the next few days. If it lands in your inbox, ' +
-      'we\u2019d be grateful for your honest feedback — it genuinely helps a ' +
-      'small shop like ours.',
+    'Happy with your file? We\u2019d love your honest review on Google ' +
+      '\u2014 it helps more than you know.',
     '',
     'And if anything about your file isn\u2019t right — defective or ' +
       'corrupted, the wrong product, pages missing — tell us and we\u2019ll ' +
@@ -241,15 +237,11 @@ function composeThankYou(session, downloads) {
     '<div style="font-family:Georgia,serif;max-width:560px;margin:0 auto;' +
     'color:#1c1a15;line-height:1.55">' +
     '<h1 style="font-size:22px;margin:0 0 12px">Thank you for your order — truly.</h1>' +
-    '<p>You just bought from a small shop, and we don\u2019t take that ' +
-    'lightly. Your download is ready at the link below. It stays live, so ' +
-    'you can come back to your file any time:</p>' +
+    '<p>Your download is ready \u2014 and this email is your way back ' +
+    'to it any time:</p>' +
     htmlLinks +
-    '<p>One small, honest ask: if you accepted Google\u2019s survey prompt ' +
-    'on the confirmation page, Google will email you a one-minute survey ' +
-    'about this purchase in the next few days. If it lands in your inbox, ' +
-    'we\u2019d be grateful for your honest feedback — it genuinely helps a ' +
-    'small shop like ours.</p>' +
+    '<p>Happy with your file? We\u2019d love your honest review on Google ' +
+    '\u2014 it helps more than you know.</p>' +
     '<p>And if anything about your file isn\u2019t right — defective or ' +
     'corrupted, the wrong product, pages missing — tell us and we\u2019ll ' +
     'make it right. Downloads are final sale, but a defective, wrong, or ' +
