@@ -324,6 +324,22 @@
                   return o;
                 })
               });
+              /* Pinterest conversion tracking (2026-12-24): fire the
+                 Pinterest checkout event ONLY here -- in the same
+                 Stripe-verified PAID-session block as the gtag purchase
+                 event above, using ONLY the verified order fields in
+                 this response (never URL params). Shares the gtag
+                 block's once-per-session guard. The pintrk base tag
+                 loads in <head> on every page; if it is unavailable
+                 this silently skips, mirroring the gtag guard. */
+              if (typeof window.pintrk === 'function') {
+                window.pintrk('track', 'checkout', {
+                  event_id: data.order.order_id,
+                  value: data.order.amount_total,
+                  order_quantity: (data.order.items || []).length || 1,
+                  currency: data.order.currency || 'USD'
+                });
+              }
               try { sessionStorage.setItem(fkKey, '1'); } catch (e) {}
             }
           }
