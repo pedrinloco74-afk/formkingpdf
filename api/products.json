@@ -36013,6 +36013,24 @@
       "price_cents": 999,
       "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-mx-sat-fe-fill-out-checklist-forma-fe-solicitud-de-certificado-de-firma-electr-nica-avanzada-sat-2f99e43bd4f81475ae0702a69958928544f947dd5da3154c.zip",
       "zip": "form-mx-sat-fe-fill-out-checklist-forma-fe-solicitud-de-certificado-de-firma-electr-nica-avanzada-sat.zip"
+    },
+    "g4158": {
+      "name": "Form MX-SAT-RC Fill-Out Checklist (Forma RC \u2014 Aviso sobre Centros Cambiarios y Transmisores de Dinero (SAT))",
+      "code": "MX-SAT-RC",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 799,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-mx-sat-rc-fill-out-checklist-forma-rc-aviso-sobre-centros-cambiarios-y-transmisores-de-dinero-sat-530197d81d3653d104c77ff53835b22c117865bdfcfef558.zip",
+      "zip": "form-mx-sat-rc-fill-out-checklist-forma-rc-aviso-sobre-centros-cambiarios-y-transmisores-de-dinero-sat.zip"
+    },
+    "g4159": {
+      "name": "Form MX-SAT-RX Fill-Out Checklist (Forma RX \u2014 Avisos de Liquidaci\u00f3n, Fusi\u00f3n, Escisi\u00f3n y Cancelaci\u00f3n al RFC (SAT))",
+      "code": "MX-SAT-RX",
+      "sale_price_id": null,
+      "everyday_price_id": null,
+      "price_cents": 799,
+      "download_url": "https://s3.us-east-005.backblazeb2.com/form-king-downloads/downloads/form-mx-sat-rx-fill-out-checklist-forma-rx-avisos-de-liquidaci-n-fusi-n-escisi-n-y-cancelaci-n-al-rfc-sat-4e8fc36a19a55f48232189c21a8b7fbdfd94150a28e136b2.zip",
+      "zip": "form-mx-sat-rx-fill-out-checklist-forma-rx-avisos-de-liquidaci-n-fusi-n-escisi-n-y-cancelaci-n-al-rfc-sat.zip"
     }
   }
 }
