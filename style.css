@@ -692,14 +692,14 @@ body.cart-open { overflow: hidden; }
 .trust-strip { border-bottom: 1px solid var(--line); }
 .trust-in { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; padding: 1.25rem 0; }
 .trust-strip .t { display: flex; gap: 0.75rem; align-items: flex-start; padding: 0 0.8rem; }
-.trust-strip .t-ic { color: var(--gold); flex: none; line-height: 0; margin-top: 0.15rem; }
+.trust-strip .t-ic { color: var(--gold); flex: none; line-height: 1; font-size: 1.45rem; margin-top: 0.05rem; }
 .trust-strip .t-ic svg { width: 24px; height: 24px; }
 .trust-strip .t b { color: var(--ink); display: block; font-size: 0.95rem; }
 .trust-strip .t span { font-size: 0.85rem; color: var(--muted); }
-.task-tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1.2rem; }
+.task-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.2rem; }
 .task-tile { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.3rem 1.2rem; background: #fff; box-shadow: var(--shadow-sm); display: block; }
 .task-tile:hover { border-color: var(--gold); text-decoration: none; }
-.task-tile-ic { color: var(--navy); line-height: 0; display: block; margin-bottom: 0.6rem; }
+.task-tile-ic { color: var(--navy); line-height: 1; font-size: 1.85rem; display: block; margin-bottom: 0.6rem; }
 .task-tile-ic svg { width: 30px; height: 30px; }
 .task-tile h3 { color: var(--ink); font-size: 1.08rem; margin-bottom: 0.25rem; }
 .task-tile p { font-size: 0.85rem; color: var(--muted); margin: 0; }
@@ -714,7 +714,7 @@ body.cart-open { overflow: hidden; }
 .kit-spot h2 { color: var(--ink); font-size: 1.55rem; margin-bottom: 0.5rem; }
 .kit-spot-main ul { list-style: none; margin: 0.9rem 0 0; padding: 0; }
 .kit-spot-main li { padding: 0.3rem 0 0.3rem 1.6rem; position: relative; font-size: 0.95rem; }
-.kit-spot-main li::before { content: "¹3"; position: absolute; left: 0; color: var(--gold); font-weight: 900; }
+.kit-spot-main li::before { content: "\2713"; position: absolute; left: 0; color: var(--gold); font-weight: 900; }
 .kit-spot-buy { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1.4rem; text-align: center; }
 .kit-spot-buy .spot-was { color: var(--muted); font-size: 0.88rem; }
 .kit-spot-buy .spot-price { font-size: 2rem; font-weight: 800; color: var(--ink); margin: 0.3rem 0 0; }
